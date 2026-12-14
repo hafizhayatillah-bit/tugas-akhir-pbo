@@ -351,7 +351,9 @@ header[data-testid="stHeader"] {{ background: transparent; }}
 /* ======================================================================
    KARTU PRODUK YANG BISA DIKLIK (tombol transparan menutupi kartu)
    ====================================================================== */
-[class*="st-key-pcard-"] {{ position:relative; gap:0 !important; }}
+[class*="st-key-pcard-"] {{ position:relative; gap:0 !important; height:100%; margin-bottom:1.25rem; }}
+[class*="st-key-pcard-"] [data-testid="stMarkdownContainer"],
+[class*="st-key-pcard-"] [data-testid="stMarkdown"] {{ margin-bottom:0 !important; }}
 [class*="st-key-pcard-"] [data-testid="stElementContainer"]:has(.stButton) {{
   position:absolute !important; inset:0; z-index:3; width:100% !important; margin:0; }}
 [class*="st-key-pcard-"] .stButton, [class*="st-key-pcard-"] .stButton > button {{ width:100%; height:100%; }}

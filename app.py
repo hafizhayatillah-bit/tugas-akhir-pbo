@@ -199,7 +199,7 @@ def dialog_menu(kode: str) -> None:
 def grid_produk(daftar: list, kolom: int, prefix: str, ringkas: bool = False) -> None:
     """[Sesi 10] Looping grid kartu; setiap kartu bisa diklik untuk membuka popup."""
     for i in range(0, len(daftar), kolom):
-        cols = st.columns(kolom)
+        cols = st.columns(kolom, gap="medium")
         for col, menu in zip(cols, daftar[i:i + kolom]):
             with col, st.container(key=f"pcard-{prefix}-{menu.kode}"):
                 st.markdown(kartu_menu(menu, ringkas=ringkas, bisa_klik=True), unsafe_allow_html=True)
