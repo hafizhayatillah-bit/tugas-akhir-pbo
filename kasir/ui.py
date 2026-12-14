@@ -1,0 +1,424 @@
+"""
+ui.py
+=====
+Komponen tampilan (CSS + potongan HTML) supaya UI tidak terlihat seperti
+template bawaan Streamlit.
+
+Palet warna:
+    Café Noir  #4C3D19   Kombu Green #354024   Moss Green #889063
+    Tan        #CFBB99   Bone        #E5D7C4
+"""
+
+import html
+
+import streamlit as st
+
+from kasir.utils import format_rupiah
+
+# Palet disimpan dalam dict -> satu sumber kebenaran untuk semua warna
+WARNA: dict = {
+    "noir": "#4C3D19",
+    "kombu": "#354024",
+    "moss": "#889063",
+    "tan": "#CFBB99",
+    "bone": "#E5D7C4",
+    "paper": "#F3ECE1",
+    "card": "#FBF7F0",
+    "ink": "#2B2312",
+    "muted": "#7A6E55",
+}
+
+CSS = f"""
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Manrope:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&family=Silkscreen&display=swap');
+
+html, body, [class*="css"], .stMarkdown, p, label, input, textarea, button {{
+  font-family: 'Manrope', sans-serif;
+}}
+h1, h2, h3, .serif {{ font-family: 'DM Serif Display', serif !important; letter-spacing: -0.01em; }}
+
+/* --- chrome bawaan Streamlit dirapikan --------------------------------- */
+#MainMenu, footer, [data-testid="stStatusWidget"] {{ visibility: hidden; }}
+header[data-testid="stHeader"] {{ background: transparent; }}
+.block-container {{ padding-top: 2.2rem; padding-bottom: 4rem; max-width: 1240px; }}
+[data-testid="stAppViewContainer"] {{
+  background:
+    radial-gradient(1200px 500px at 100% -10%, rgba(136,144,99,.18), transparent 60%),
+    radial-gradient(900px 400px at -10% 110%, rgba(207,187,153,.35), transparent 60%),
+    {WARNA['paper']};
+}}
+
+/* --- sidebar ------------------------------------------------------------ */
+[data-testid="stSidebar"] {{
+  background: linear-gradient(180deg, {WARNA['kombu']} 0%, #2A331C 100%);
+  border-right: 1px solid rgba(229,215,196,.08);
+}}
+[data-testid="stSidebar"] [role="radiogroup"] {{ gap: 4px; }}
+[data-testid="stSidebar"] [role="radiogroup"] label {{
+  padding: 11px 16px; border-radius: 12px; width: 100%; box-sizing: border-box;
+  transition: background .2s ease;
+}}
+[data-testid="stSidebar"] [role="radiogroup"] label:hover {{ background: rgba(229,215,196,.08); }}
+[data-testid="stSidebar"] [role="radiogroup"] label[data-selected="true"] {{
+  background: rgba(207,187,153,.16);
+  box-shadow: inset 3px 0 0 {WARNA['tan']};
+}}
+[data-testid="stSidebar"] [data-testid="stRadioOption"] > div > div:first-child {{ display: none; }}
+[data-testid="stSidebar"] [data-testid="stRadioOption"] > div {{ width: 100%; }}
+[data-testid="stSidebar"] [role="radiogroup"] label[data-selected="true"] p {{ color: {WARNA['bone']}; }}
+[data-testid="stSidebar"] [role="radiogroup"] label:not([data-selected="true"]) p {{ color: rgba(229,215,196,.68); }}
+[data-testid="stSidebar"] [role="radiogroup"] p {{ font-weight: 600; font-size: .95rem; }}
+
+/* --- tombol --------------------------------------------------------------- */
+.stButton > button, .stDownloadButton > button, .stFormSubmitButton > button {{
+  border-radius: 999px; font-weight: 700; padding: .55rem 1.3rem;
+  transition: transform .15s ease, box-shadow .15s ease;
+}}
+.stButton > button[kind="primary"], .stFormSubmitButton > button[kind="primary"],
+.stDownloadButton > button[kind="primary"] {{
+  background: {WARNA['kombu']}; border-color: {WARNA['kombu']}; color: {WARNA['bone']};
+  box-shadow: 0 6px 18px -8px rgba(53,64,36,.7);
+}}
+.stButton > button:hover {{ transform: translateY(-1px); }}
+
+/* --- input -------------------------------------------------------------- */
+[data-baseweb="input"], [data-baseweb="select"] > div, [data-baseweb="textarea"] {{
+  background: {WARNA['card']} !important;
+}}
+[data-testid="stForm"] {{ background: {WARNA['card']}; border: 1px solid {WARNA['tan']}; border-radius: 20px; padding: 1.6rem; }}
+[data-testid="stVerticalBlockBorderWrapper"] > div {{ border-radius: 20px; }}
+[class*="st-key-panel"] {{
+  background: {WARNA['card']}; border: 1px solid {WARNA['tan']}; border-radius: 22px; padding: 1.4rem 1.4rem 1.2rem;
+  box-shadow: 0 24px 48px -32px rgba(76,61,25,.45);
+}}
+[data-testid="stDataFrame"] {{ border-radius: 14px; overflow: hidden; border: 1px solid {WARNA['tan']}; }}
+
+/* --- komponen custom (kk-*) ------------------------------------------- */
+.kk-eyebrow {{ text-transform: uppercase; letter-spacing: .18em; font-size: .72rem; font-weight: 700; color: {WARNA['moss']}; }}
+.kk-title {{ font-family: 'DM Serif Display', serif; font-size: 2.6rem; line-height: 1.05; color: {WARNA['noir']}; margin: .2rem 0 .4rem; }}
+.kk-sub {{ color: {WARNA['muted']}; font-size: 1rem; max-width: 640px; }}
+.kk-head {{ margin-bottom: 1.6rem; }}
+
+.kk-hero {{
+  position: relative; overflow: hidden; border-radius: 28px; padding: 3rem 3rem 2.6rem;
+  background:
+    radial-gradient(600px 300px at 90% 10%, rgba(136,144,99,.55), transparent 70%),
+    radial-gradient(500px 260px at 0% 100%, rgba(76,61,25,.85), transparent 70%),
+    {WARNA['kombu']};
+  color: {WARNA['bone']}; box-shadow: 0 40px 80px -40px rgba(53,64,36,.8);
+}}
+.kk-hero h1 {{ font-size: 3.6rem; line-height: 1; margin: .6rem 0 1rem; color: {WARNA['bone']} !important; }}
+.kk-hero h1 em {{ color: {WARNA['tan']}; font-style: italic; }}
+.kk-hero p {{ color: rgba(229,215,196,.82); max-width: 560px; font-size: 1.05rem; }}
+.kk-hero .kk-eyebrow {{ color: {WARNA['tan']}; }}
+.kk-hero-ring {{ position:absolute; right:-80px; top:-80px; width:360px; height:360px; border-radius:50%;
+  border: 1px solid rgba(229,215,196,.18); }}
+.kk-hero-ring.two {{ right:-20px; top:-20px; width:240px; height:240px; }}
+.kk-pill {{ display:inline-flex; align-items:center; gap:.45rem; padding:.35rem .85rem; border-radius:999px;
+  background: rgba(229,215,196,.12); border:1px solid rgba(229,215,196,.2); font-size:.8rem; font-weight:600; margin-right:.5rem; }}
+
+.kk-stat {{ background:{WARNA['card']}; border:1px solid {WARNA['tan']}; border-radius:20px; padding:1.25rem 1.4rem; height:100%; }}
+.kk-stat .lbl {{ font-size:.78rem; font-weight:700; color:{WARNA['muted']}; text-transform:uppercase; letter-spacing:.12em; }}
+.kk-stat .val {{ font-family:'DM Serif Display',serif; font-size:2rem; color:{WARNA['noir']}; margin-top:.35rem; line-height:1.1; }}
+.kk-stat .note {{ font-size:.82rem; color:{WARNA['moss']}; font-weight:600; margin-top:.25rem; }}
+.kk-stat.dark {{ background:{WARNA['noir']}; border-color:{WARNA['noir']}; }}
+.kk-stat.dark .lbl {{ color:{WARNA['tan']}; }} .kk-stat.dark .val {{ color:{WARNA['bone']}; }} .kk-stat.dark .note {{ color:{WARNA['tan']}; }}
+
+.kk-card {{ background:{WARNA['card']}; border:1px solid {WARNA['tan']}; border-radius:22px; padding:1.3rem 1.3rem 1.1rem;
+  height:100%; transition: transform .2s ease, box-shadow .2s ease; position:relative; overflow:hidden; }}
+.kk-card:hover {{ transform: translateY(-3px); box-shadow: 0 24px 40px -28px rgba(76,61,25,.6); }}
+.kk-card .art {{ height:118px; border-radius:16px; display:flex; align-items:center; justify-content:center;
+  margin-bottom:1rem; position:relative; overflow:hidden; }}
+.kk-card .art svg {{ width:54px; height:54px; position:relative; }}
+.kk-card .art:before {{ content:""; position:absolute; width:150px; height:150px; border-radius:50%; right:-50px; bottom:-70px;
+  border:1px solid rgba(255,255,255,.35); }}
+.kk-card .art.mkn {{ background: linear-gradient(135deg, {WARNA['tan']}, {WARNA['bone']}); }}
+.kk-card .art.mnm {{ background: linear-gradient(135deg, {WARNA['moss']}, #B4B98F); }}
+.kk-card .code {{ font-size:.72rem; font-weight:700; letter-spacing:.14em; color:{WARNA['moss']}; }}
+.kk-card .name {{ font-family:'DM Serif Display',serif; font-size:1.35rem; color:{WARNA['noir']}; line-height:1.15; margin:.2rem 0 .6rem; min-height:3.1rem; }}
+.kk-card .row {{ display:flex; justify-content:space-between; align-items:flex-end; }}
+.kk-card .price {{ font-weight:800; font-size:1.1rem; color:{WARNA['kombu']}; }}
+.kk-card .stock {{ font-size:.78rem; color:{WARNA['muted']}; font-weight:600; }}
+.kk-tag {{ display:inline-block; font-size:.7rem; font-weight:700; padding:.22rem .6rem; border-radius:999px; margin-right:.3rem;
+  background: rgba(136,144,99,.18); color:{WARNA['kombu']}; }}
+.kk-tag.warn {{ background: rgba(76,61,25,.12); color:{WARNA['noir']}; }}
+.kk-tag.off {{ background: {WARNA['noir']}; color:{WARNA['bone']}; }}
+
+.kk-sesi {{ background:{WARNA['card']}; border:1px solid {WARNA['tan']}; border-radius:18px; padding:1rem 1.1rem; height:100%; }}
+.kk-sesi .no {{ font-size:.7rem; font-weight:800; letter-spacing:.16em; color:{WARNA['moss']}; }}
+.kk-sesi .t {{ font-family:'DM Serif Display',serif; font-size:1.15rem; color:{WARNA['noir']}; margin:.15rem 0 .35rem; }}
+.kk-sesi .d {{ font-size:.82rem; color:{WARNA['muted']}; line-height:1.45; }}
+.kk-sesi code {{ background: rgba(136,144,99,.16); color:{WARNA['kombu']}; padding:.05rem .35rem; border-radius:6px; font-size:.75rem; }}
+
+.kk-line {{ display:flex; justify-content:space-between; padding:.45rem 0; color:{WARNA['ink']}; font-size:.95rem; }}
+.kk-line.muted {{ color:{WARNA['muted']}; }}
+.kk-line.total {{ border-top:1px dashed {WARNA['tan']}; margin-top:.4rem; padding-top:.8rem; font-weight:800; font-size:1.15rem; }}
+.kk-line.total span:last-child {{ font-family:'DM Serif Display',serif; font-size:1.7rem; font-weight:400; color:{WARNA['kombu']}; }}
+.kk-cart-item {{ display:flex; justify-content:space-between; gap:1rem; padding:.2rem 0; }}
+.kk-cart-item .n {{ font-weight:700; color:{WARNA['noir']}; }}
+.kk-cart-item .o {{ font-size:.8rem; color:{WARNA['muted']}; }}
+.kk-cart-item .p {{ font-weight:700; color:{WARNA['kombu']}; white-space:nowrap; }}
+.kk-empty {{ text-align:center; padding:2.4rem 1rem; color:{WARNA['muted']}; border:1px dashed {WARNA['tan']}; border-radius:18px; }}
+.kk-empty .big {{ font-family:'DM Serif Display',serif; font-size:1.4rem; color:{WARNA['noir']}; }}
+
+.kk-receipt {{ background:#FFFDF8; border-radius:18px; padding:1.6rem 1.6rem 1.2rem; box-shadow: 0 30px 60px -36px rgba(76,61,25,.6);
+  border:1px solid {WARNA['bone']}; position:relative; }}
+.kk-receipt {{ overflow-x:auto; border-top:6px solid {WARNA['kombu']}; }}
+.kk-receipt .ln {{ font-family:'JetBrains Mono','Courier New',monospace; font-size:.84rem; line-height:1.55;
+  color:{WARNA['ink']}; white-space:pre; }}
+.kk-receipt .ln.b {{ font-weight:600; color:{WARNA['noir']}; }}
+
+.kk-coin {{ display:inline-flex; flex-direction:column; align-items:center; justify-content:center; min-width:104px; padding:.7rem .8rem; margin:0 .5rem .5rem 0;
+  border-radius:14px; background:{WARNA['bone']}; border:1px solid {WARNA['tan']}; }}
+.kk-coin b {{ font-size:.95rem; color:{WARNA['noir']}; }} .kk-coin span {{ font-size:.75rem; color:{WARNA['muted']}; font-weight:600; }}
+
+.kk-bar {{ margin-bottom:.85rem; }}
+.kk-bar .top {{ display:flex; justify-content:space-between; font-size:.88rem; font-weight:600; color:{WARNA['ink']}; margin-bottom:.3rem; }}
+.kk-bar .track {{ height:10px; border-radius:999px; background:{WARNA['bone']}; overflow:hidden; }}
+.kk-bar .fill {{ height:100%; border-radius:999px; background: linear-gradient(90deg, {WARNA['kombu']}, {WARNA['moss']}); }}
+
+.kk-brand {{ padding:.4rem .2rem 1.4rem; border-bottom:1px solid rgba(229,215,196,.12); margin-bottom:1.2rem; }}
+.kk-brand .logo {{ font-family:'DM Serif Display',serif; font-size:1.9rem; color:{WARNA['bone']}; line-height:1; }}
+.kk-brand .logo em {{ color:{WARNA['tan']}; }}
+.kk-brand .tag {{ font-size:.72rem; letter-spacing:.18em; text-transform:uppercase; color:{WARNA['moss']}; font-weight:700; margin-top:.4rem; }}
+/* --- kartu identitas mahasiswa di sidebar --- */
+/* sidebar dibuat flex-column agar kartu identitas menempel di dasar */
+[data-testid="stSidebarContent"] {{ display:flex; flex-direction:column; }}
+[data-testid="stSidebarUserContent"] {{ flex:1; display:flex; flex-direction:column; padding-bottom:1.4rem !important; }}
+[data-testid="stSidebarUserContent"] > div {{ flex:1; display:flex; flex-direction:column; }}
+[data-testid="stSidebarUserContent"] [data-testid="stVerticalBlock"] {{ flex:1; }}
+[data-testid="stSidebar"] [data-testid="stElementContainer"]:has(.kk-id) {{ margin-top:auto; }}
+.kk-id {{ margin-top:1.5rem; padding:1.1rem 1.1rem 1rem; border-radius:16px;
+  background: rgba(229,215,196,.06); border:1px solid rgba(229,215,196,.14); }}
+.kk-id .eb {{ font-size:.66rem; font-weight:800; letter-spacing:.18em; text-transform:uppercase; color:{WARNA['moss']}; }}
+.kk-id .mk {{ font-size:.8rem; color:rgba(229,215,196,.7); margin-top:.15rem; }}
+.kk-id .nm {{ font-family:'DM Serif Display',serif; font-size:1.18rem; line-height:1.2; color:{WARNA['bone']};
+  margin:.75rem 0 .7rem; padding-top:.75rem; border-top:1px solid rgba(229,215,196,.12); }}
+.kk-id .rw {{ display:flex; justify-content:space-between; gap:.8rem; font-size:.76rem; padding:.28rem 0; }}
+.kk-id .rw span {{ color:rgba(229,215,196,.55); font-weight:600; }}
+.kk-id .rw b {{ color:{WARNA['tan']}; font-weight:700; text-align:right; }}
+
+/* --- toolbar filter (Daftar Menu) --- */
+[class*="st-key-toolbar"] {{ background:{WARNA['card']}; border:1px solid {WARNA['tan']}; border-radius:20px;
+  padding:1rem 1.2rem 1.1rem; box-shadow: 0 18px 36px -30px rgba(76,61,25,.55); }}
+[class*="st-key-toolbar"] [data-testid="stWidgetLabel"] p {{ font-size:.68rem; font-weight:800; letter-spacing:.16em;
+  text-transform:uppercase; color:{WARNA['moss']}; }}
+[class*="st-key-toolbar"] [data-baseweb="input"], [class*="st-key-toolbar"] [data-baseweb="select"] > div {{
+  background:{WARNA['paper']} !important; border-radius:999px !important; min-height:46px; }}
+[class*="st-key-toolbar"] [data-baseweb="input"]:focus-within {{ box-shadow: 0 0 0 3px rgba(136,144,99,.25); }}
+[class*="st-key-toolbar"] [data-testid="stButtonGroup"] > div {{ background:{WARNA['paper']}; border:1px solid {WARNA['tan']};
+  border-radius:999px; padding:4px; gap:2px; width:fit-content; }}
+[class*="st-key-toolbar"] [data-testid="stButtonGroup"] button {{ border:none !important; border-radius:999px !important;
+  background:transparent; color:{WARNA['muted']}; font-weight:700; min-height:36px; padding:0 .95rem; box-shadow:none; flex:0 0 auto; }}
+[class*="st-key-toolbar"] [data-testid="stButtonGroup"] button:hover {{ color:{WARNA['kombu']}; background:rgba(136,144,99,.12); }}
+[class*="st-key-toolbar"] [data-testid="stButtonGroup"] button[aria-checked="true"] {{ background:{WARNA['kombu']} !important;
+  color:{WARNA['bone']} !important; box-shadow: 0 6px 14px -8px rgba(53,64,36,.8); }}
+[class*="st-key-toolbar"] [data-testid="stButtonGroup"] button[aria-checked="true"] p {{ color:{WARNA['bone']}; }}
+.kk-result {{ display:flex; align-items:center; gap:.6rem; margin:1.1rem 0 1rem; font-size:.85rem; color:{WARNA['muted']}; }}
+.kk-result b {{ color:{WARNA['noir']}; }}
+.kk-chip {{ display:inline-flex; align-items:center; gap:.35rem; font-size:.75rem; font-weight:700; padding:.25rem .7rem;
+  border-radius:999px; background:rgba(136,144,99,.16); color:{WARNA['kombu']}; }}
+/* ======================================================================
+   ANIMASI, TRANSISI & HOVER
+   ====================================================================== */
+@keyframes kkUp {{ from {{ opacity:0; transform: translateY(14px); }} to {{ opacity:1; transform:none; }} }}
+@keyframes kkFade {{ from {{ opacity:0; }} to {{ opacity:1; }} }}
+@keyframes kkGrow {{ from {{ transform: scaleX(0); }} to {{ transform: scaleX(1); }} }}
+@keyframes kkPop {{ 0% {{ transform: scale(.96); opacity:0; }} 100% {{ transform: scale(1); opacity:1; }} }}
+
+/* rerun Streamlit tidak lagi membuat konten 'pudar' (stale) */
+[data-stale="true"], .stale-element {{ opacity: 1 !important; transition: none !important; }}
+
+/* masuk halaman: konten muncul berurutan (stagger) */
+.kk-head, .kk-hero {{ animation: kkUp .6s cubic-bezier(.2,.7,.2,1) both; }}
+.kk-stat, .kk-sesi, .kk-card, .kk-receipt {{ animation: kkUp .55s cubic-bezier(.2,.7,.2,1) both; }}
+[data-testid="stColumn"]:nth-child(1) .kk-stat, [data-testid="stColumn"]:nth-child(1) .kk-card, [data-testid="stColumn"]:nth-child(1) .kk-sesi {{ animation-delay: .06s; }}
+[data-testid="stColumn"]:nth-child(2) .kk-stat, [data-testid="stColumn"]:nth-child(2) .kk-card, [data-testid="stColumn"]:nth-child(2) .kk-sesi {{ animation-delay: .12s; }}
+[data-testid="stColumn"]:nth-child(3) .kk-stat, [data-testid="stColumn"]:nth-child(3) .kk-card, [data-testid="stColumn"]:nth-child(3) .kk-sesi {{ animation-delay: .18s; }}
+[data-testid="stColumn"]:nth-child(4) .kk-stat, [data-testid="stColumn"]:nth-child(4) .kk-card {{ animation-delay: .24s; }}
+[class*="st-key-panel"], [class*="st-key-toolbar"], [data-testid="stForm"] {{ animation: kkUp .6s .08s cubic-bezier(.2,.7,.2,1) both; }}
+[data-testid="stDataFrame"] {{ animation: kkFade .6s .15s both; }}
+.kk-bar .fill {{ transform-origin: left; animation: kkGrow .9s .2s cubic-bezier(.2,.7,.2,1) both; }}
+.kk-coin {{ animation: kkPop .4s cubic-bezier(.2,.7,.2,1) both; }}
+.kk-cart-item {{ animation: kkFade .35s ease both; }}
+
+/* hover */
+.kk-stat, .kk-sesi, .kk-coin {{ transition: transform .25s ease, box-shadow .25s ease, border-color .25s ease; }}
+.kk-stat:hover, .kk-sesi:hover {{ transform: translateY(-3px); border-color:{WARNA['moss']};
+  box-shadow: 0 22px 40px -30px rgba(76,61,25,.7); }}
+.kk-coin:hover {{ transform: translateY(-2px) rotate(-1deg); border-color:{WARNA['moss']}; }}
+.kk-card:hover {{ border-color:{WARNA['moss']}; }}
+.kk-card .art svg {{ transition: transform .45s cubic-bezier(.2,.7,.2,1); }}
+.kk-card:hover .art svg {{ transform: translateY(-4px) scale(1.08) rotate(-4deg); }}
+.kk-card .art:before {{ transition: transform .6s cubic-bezier(.2,.7,.2,1); }}
+.kk-card:hover .art:before {{ transform: scale(1.25); }}
+.kk-pill {{ transition: background .25s ease; }} .kk-pill:hover {{ background: rgba(229,215,196,.22); }}
+.kk-tag, .kk-chip {{ transition: background .2s ease; }}
+.stButton > button:hover, .stDownloadButton > button:hover {{ box-shadow: 0 10px 22px -12px rgba(53,64,36,.8); }}
+.stButton > button:active {{ transform: translateY(0) scale(.98); }}
+[data-baseweb="input"], [data-baseweb="select"] > div {{ transition: box-shadow .2s ease, border-color .2s ease; }}
+[data-baseweb="input"]:hover, [data-baseweb="select"] > div:hover {{ border-color:{WARNA['moss']} !important; }}
+
+/* navigasi sidebar: transisi halus saat berpindah */
+[data-testid="stSidebar"] [role="radiogroup"] label {{
+  transition: background .35s cubic-bezier(.2,.7,.2,1), box-shadow .35s cubic-bezier(.2,.7,.2,1),
+              padding .35s cubic-bezier(.2,.7,.2,1); }}
+[data-testid="stSidebar"] [role="radiogroup"] label p {{ transition: color .3s ease; }}
+[data-testid="stSidebar"] [role="radiogroup"] label:hover {{ padding-left: 20px; }}
+[data-testid="stSidebar"] [role="radiogroup"] label[data-selected="true"] {{ padding-left: 22px; }}
+
+/* tile member di panel pelanggan */
+[class*="st-key-member-tile"] {{ background:{WARNA['paper']}; border:1px solid {WARNA['tan']}; border-radius:16px;
+  padding:.7rem .9rem .7rem 1rem; transition: border-color .25s ease, background .25s ease; }}
+[class*="st-key-member-tile"]:hover {{ border-color:{WARNA['moss']}; }}
+[class*="st-key-member-tile"]:has(input:checked) {{ background: rgba(136,144,99,.14); border-color:{WARNA['moss']}; }}
+.kk-member {{ padding:.15rem 0; line-height:1.35; }}
+.kk-member b {{ display:block; color:{WARNA['noir']}; font-size:.95rem; margin-bottom:.15rem; }}
+.kk-member span {{ display:block; font-size:.78rem; color:{WARNA['muted']}; }}
+[class*="st-key-member-tile"] {{ padding:.85rem 1rem .85rem 1.1rem !important; }}
+[class*="st-key-member-tile"] [data-testid="stMarkdownContainer"] {{ margin-bottom:0 !important; }}
+[class*="st-key-member-tile"] [data-testid="stHorizontalBlock"] {{ align-items:center; }}
+[class*="st-key-member-tile"] [data-testid="stColumn"]:last-child [data-testid="stVerticalBlock"] {{ align-items:flex-end; }}
+[class*="st-key-member-tile"] [data-testid="stCheckbox"] label {{ margin:0; transform: scale(1.15); transform-origin:right center; }}
+
+/* ======================================================================
+   LOADING SCREEN (pixel coffee)
+   ====================================================================== */
+.kk-loader {{ position:fixed; inset:0; z-index:999999; display:flex; flex-direction:column; align-items:center;
+  justify-content:center; gap:22px; background:
+  radial-gradient(700px 420px at 50% 45%, {WARNA['bone']}, {WARNA['paper']} 70%);
+  animation: kkLoaderOut .7s cubic-bezier(.4,0,.2,1) 2.9s forwards; }}
+@keyframes kkLoaderOut {{ to {{ opacity:0; visibility:hidden; transform: scale(1.02); }} }}
+.kk-loader svg {{ width:176px; height:176px; image-rendering: pixelated; }}
+.kk-loader .liquid {{ animation: kkFill 2.8s steps(13, end) infinite; }}
+@keyframes kkFill {{ 0% {{ transform: translateY(13px); }} 70%, 100% {{ transform: translateY(0); }} }}
+.kk-loader .wave {{ animation: kkWave .6s steps(4) infinite; }}
+@keyframes kkWave {{ from {{ transform: translateX(0); }} to {{ transform: translateX(-4px); }} }}
+.kk-loader .steam rect {{ animation: kkSteam 1.6s steps(6) infinite; opacity:0; }}
+.kk-loader .steam rect:nth-child(2) {{ animation-delay:.5s; }} .kk-loader .steam rect:nth-child(3) {{ animation-delay:1s; }}
+@keyframes kkSteam {{ 0% {{ opacity:0; transform: translateY(0); }} 30% {{ opacity:1; }} 100% {{ opacity:0; transform: translateY(-6px); }} }}
+.kk-loader .txt {{ font-family:'Silkscreen', monospace; font-size:1.25rem; color:{WARNA['noir']}; letter-spacing:.06em;
+  display:flex; align-items:center; gap:10px; }}
+.kk-loader .dots span {{ display:inline-block; width:8px; height:8px; background:{WARNA['noir']}; margin-left:6px;
+  animation: kkDot 1.2s steps(1) infinite; }}
+.kk-loader .dots span:nth-child(2) {{ animation-delay:.2s; }} .kk-loader .dots span:nth-child(3) {{ animation-delay:.4s; }}
+@keyframes kkDot {{ 0%, 60% {{ opacity:.2; }} 30% {{ opacity:1; }} }}
+.kk-loader .sub {{ font-size:.75rem; letter-spacing:.24em; text-transform:uppercase; color:{WARNA['moss']}; font-weight:700; }}
+
+@media (prefers-reduced-motion: reduce) {{
+  *, *:before, *:after {{ animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition: none !important; }}
+}}
+</style>
+"""
+
+
+# Ikon garis (SVG) per jenis menu. Key-nya berasal dari method ikon()
+# yang di-override oleh class Makanan dan Minuman (polimorfisme).
+_GARIS = 'fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"'
+IKON_SVG: dict = {
+    "makanan": (f'<svg viewBox="0 0 48 48" style="color:{WARNA["noir"]}" {_GARIS}>'
+                '<path d="M6 24h36a18 18 0 0 1-36 0z"/><path d="M14 42h20"/>'
+                '<path d="M17 17c0-3 3-3 3-6M24 17c0-3 3-3 3-6M31 17c0-3 3-3 3-6"/></svg>'),
+    "minuman": (f'<svg viewBox="0 0 48 48" style="color:{WARNA["kombu"]}" {_GARIS}>'
+                '<path d="M9 18h26v12a10 10 0 0 1-10 10h-6A10 10 0 0 1 9 30z"/>'
+                '<path d="M35 21h3a5 5 0 0 1 0 10h-3"/><path d="M6 44h32"/>'
+                '<path d="M16 6c0 3-3 3-3 6M23 6c0 3-3 3-3 6M30 6c0 3-3 3-3 6"/></svg>'),
+    "umum": f'<svg viewBox="0 0 48 48" {_GARIS}><circle cx="24" cy="24" r="14"/></svg>',
+}
+
+
+def pasang_css() -> None:
+    st.markdown(CSS, unsafe_allow_html=True)
+
+
+def _e(teks) -> str:
+    """Escape teks agar aman disisipkan ke HTML."""
+    return html.escape(str(teks))
+
+
+def judul_halaman(eyebrow: str, judul: str, sub: str = "") -> None:
+    st.markdown(
+        f'<div class="kk-head"><div class="kk-eyebrow">{_e(eyebrow)}</div>'
+        f'<div class="kk-title">{judul}</div>'
+        f'<div class="kk-sub">{_e(sub)}</div></div>',
+        unsafe_allow_html=True,
+    )
+
+
+def kartu_statistik(label: str, nilai: str, catatan: str = "", gelap: bool = False) -> None:
+    kelas = "kk-stat dark" if gelap else "kk-stat"
+    st.markdown(
+        f'<div class="{kelas}"><div class="lbl">{_e(label)}</div>'
+        f'<div class="val">{_e(nilai)}</div><div class="note">{_e(catatan)}</div></div>',
+        unsafe_allow_html=True,
+    )
+
+
+def kartu_menu(menu) -> str:
+    """Menghasilkan HTML kartu menu. Isi kartu ditentukan oleh polimorfisme:
+    ikon(), kategori(), label_atribut() berbeda untuk Makanan & Minuman."""
+    kelas_art = "mkn" if menu.kategori() == "Makanan" else "mnm"
+    if menu.stok == 0:
+        tag_stok = '<span class="kk-tag off">Habis</span>'
+    elif menu.stok_menipis():
+        tag_stok = '<span class="kk-tag warn">Stok menipis</span>'
+    else:
+        tag_stok = ""
+    return (
+        f'<div class="kk-card"><div class="art {kelas_art}">{IKON_SVG[menu.ikon()]}</div>'
+        f'<div class="code">{_e(menu.kode)} · {_e(menu.kategori().upper())}</div>'
+        f'<div class="name">{_e(menu.nama)}</div>'
+        f'<div style="margin-bottom:.8rem"><span class="kk-tag">{_e(menu.label_atribut())}</span>{tag_stok}</div>'
+        f'<div class="row"><div class="price">{format_rupiah(menu.harga)}</div>'
+        f'<div class="stock">Stok {menu.stok}</div></div></div>'
+    )
+
+
+def struk_html(teks: str) -> str:
+    """Struk teks -> HTML per baris (agar spasi & baris baru tidak hilang)."""
+    baris_html = []
+    for baris in teks.split("\n"):
+        tebal = " b" if baris.startswith(("TOTAL", "KOPIKITA")) else ""
+        baris_html.append(f'<div class="ln{tebal}">{_e(baris) or "&nbsp;"}</div>')
+    return '<div class="kk-receipt">' + "".join(baris_html) + "</div>"
+
+
+def kartu_sesi(no: str, judul: str, isi: str) -> str:
+    return (f'<div class="kk-sesi"><div class="no">{_e(no)}</div>'
+            f'<div class="t">{_e(judul)}</div><div class="d">{isi}</div></div>')
+
+
+def baris_harga(label: str, nilai: str, kelas: str = "") -> str:
+    return f'<div class="kk-line {kelas}"><span>{_e(label)}</span><span>{_e(nilai)}</span></div>'
+
+
+def _px(x: int, y: int, w: int, h: int, warna: str) -> str:
+    """Satu 'pixel' (persegi) untuk gambar pixel-art SVG."""
+    return f'<rect x="{x}" y="{y}" width="{w}" height="{h}" fill="{warna}"/>'
+
+
+def layar_loading() -> None:
+    """Loading screen: cangkir kopi pixel-art yang terisi + uap mengepul."""
+    garis, kopi, crema, tatak = "#2B2312", WARNA["noir"], WARNA["tan"], WARNA["kombu"]
+    # Kontur cangkir (dibangun dari list persegi -> looping + array)
+    kontur = [(7, 10, 15, 1), (6, 11, 1, 12), (22, 11, 1, 12), (7, 23, 1, 1), (21, 23, 1, 1),
+              (8, 24, 1, 1), (20, 24, 1, 1), (9, 25, 11, 1),
+              (23, 13, 3, 1), (26, 14, 1, 4), (23, 18, 3, 1)]
+    svg_kontur = "".join(_px(*k, garis) for k in kontur)
+    gelombang = "".join(_px(x, 12, 2, 1, crema) for x in range(-4, 34, 4))
+    cairan = (f'<g class="liquid"><g class="wave">{gelombang}</g>'
+              f'{_px(-4, 13, 40, 1, crema)}{_px(-4, 14, 40, 14, kopi)}</g>')
+    uap = ('<g class="steam">' + _px(10, 6, 1, 2, WARNA["moss"]) + _px(14, 4, 1, 3, WARNA["moss"])
+           + _px(18, 6, 1, 2, WARNA["moss"]) + "</g>")
+    svg = (
+        '<svg viewBox="0 0 32 32" shape-rendering="crispEdges" xmlns="http://www.w3.org/2000/svg">'
+        '<defs><clipPath id="kk-cup"><path d="M7 11H22V23H21V24H20V25H9V24H8V23H7Z"/></clipPath></defs>'
+        f'{uap}<g clip-path="url(#kk-cup)">{_px(0, 0, 32, 32, "#FBF7F0")}{cairan}</g>'
+        f'{svg_kontur}{_px(4, 26, 24, 1, tatak)}{_px(6, 27, 20, 1, tatak)}</svg>'
+    )
+    st.markdown(
+        f'<div class="kk-loader">{svg}<div class="txt">Loading'
+        '<span class="dots"><span></span><span></span><span></span></span></div>'
+        '<div class="sub">KopiKita · Point of Sale</div></div>',
+        unsafe_allow_html=True,
+    )

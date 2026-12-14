@@ -1,0 +1,28 @@
+[theme]
+base = "light"
+primaryColor = "#354024"
+backgroundColor = "#F3ECE1"
+secondaryBackgroundColor = "#E5D7C4"
+textColor = "#2B2312"
+linkColor = "#4C3D19"
+borderColor = "#CFBB99"
+showWidgetBorder = true
+baseRadius = "12px"
+font = "Manrope:https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap"
+headingFont = "DM Serif Display:https://fonts.googleapis.com/css2?family=DM+Serif+Display&display=swap"
+
+[theme.sidebar]
+backgroundColor = "#354024"
+secondaryBackgroundColor = "#4C3D19"
+textColor = "#E5D7C4"
+primaryColor = "#CFBB99"
+borderColor = "#55603F"
+
+[client]
+toolbarMode = "minimal"
+
+[server]
+headless = true
+
+[browser]
+gatherUsageStats = false

@@ -1,0 +1,11 @@
+kode,waktu,pelanggan,member,metode,jumlah_barang,item,subtotal,diskon,pajak,total
+TRX20261211090000,2026-12-11 09:00:00,Raka,Ya,QRIS,3,Kopi Susu Gula Aren (Large) x2; Roti Bakar Coklat Keju (Normal) x1,64000,6400,5800,63400
+TRX20261211100701,2026-12-11 10:07:01,Salsa,Tidak,Tunai,3,Matcha Latte (Regular) x1; Kentang Goreng (Normal) x2,52000,0,5200,57200
+TRX20261212111402,2026-12-12 11:14:02,Dimas,Ya,Kartu Debit,8,Nasi Goreng Spesial (Jumbo) x3; Kopi Susu Gula Aren (Regular) x3; Es Lemon Tea (Large) x2,183000,27400,15600,171200
+TRX20261212122103,2026-12-12 12:21:03,Nabila,Tidak,QRIS,2,Americano (Regular) x2,30000,0,3000,33000
+TRX20261213132804,2026-12-13 13:28:04,Fajar,Tidak,Tunai,7,Ayam Geprek Sambal Matah (Normal) x2; Teh Tarik (Regular) x2; Mie Ayam Bakso (Jumbo) x1; Kopi Susu Gula Aren (Large) x2,154000,7700,14600,160900
+TRX20261213143505,2026-12-13 14:35:05,Aulia,Ya,QRIS,3,Kopi Susu Gula Aren (Regular) x1; Matcha Latte (Large) x2,72000,7200,6500,71300
+TRX20261214154206,2026-12-14 15:42:06,Bima,Tidak,Tunai,2,Nasi Goreng Spesial (Normal) x1; Es Lemon Tea (Regular) x1,35000,0,3500,38500
+TRX20261214032631,2026-12-14 03:26:31,Hafizh,Ya,Tunai,7,Nasi Goreng Spesial (Jumbo) x2; Kopi Susu Gula Aren (Large) x3; Kentang Goreng (Normal) x2,165000,24800,14000,154200
+TRX20261214032810,2026-12-14 03:28:10,Hafizh,Ya,Tunai,7,Matcha Latte (Large) x2; Kopi Susu Gula Aren (Large) x3; Roti Bakar Coklat Keju (Normal) x1; Ayam Geprek Sambal Matah (Jumbo) x1,176000,26400,15000,164600
+TRX20261214033125,2026-12-14 03:31:25,Hafizh,Ya,Tunai,7,Matcha Latte (Large) x2; Kopi Susu Gula Aren (Large) x3; Roti Bakar Coklat Keju (Normal) x1; Ayam Geprek Sambal Matah (Jumbo) x1,176000,26400,15000,164600
