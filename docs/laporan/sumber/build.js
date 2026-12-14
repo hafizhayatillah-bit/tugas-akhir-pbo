@@ -62,6 +62,7 @@ const sub = (teks) => new Paragraph({ heading: HeadingLevel.HEADING_2, children:
 const sub3 = (teks) => new Paragraph({ heading: HeadingLevel.HEADING_3, children: [new TextRun(teks)] });
 const kosong = () => new Paragraph({ children: [] });
 const REPO = "https://github.com/hafizhayatillah-bit/tugas-akhir-pbo";
+const APP = "https://kopikita-pbo.streamlit.app/";
 const tautan = (url, o = {}) => new ExternalHyperlink({ link: url,
   children: [new TextRun({ text: url, style: "Hyperlink", color: "1F4E9A", underline: {}, ...o })] });
 const pTautan = (label, url) => new Paragraph({ spacing: { after: 120 },
@@ -468,9 +469,9 @@ isi.push(...numbered([
   "Mengunggah kode ke repositori GitHub.",
   "Masuk ke share.streamlit.io dengan akun GitHub, lalu memilih Create app.",
   "Mengisi repositori, branch `main`, dan file utama `app.py`, kemudian memilih Python 3.13 pada Advanced settings.",
-  "Menekan Deploy dan menunggu proses instalasi selesai hingga aplikasi dapat diakses melalui alamat streamlit.app.",
+  "Menekan Deploy dan menunggu proses instalasi selesai hingga aplikasi dapat diakses di kopikita-pbo.streamlit.app.",
 ]));
-isi.push(pNo("**Alamat aplikasi:** [isi dengan alamat aplikasi di streamlit.app]"));
+isi.push(pTautan("Alamat aplikasi: ", APP));
 isi.push(pTautan("Repositori GitHub: ", REPO));
 
 // ----------------------------- BAB V ---------------------------------------
@@ -519,7 +520,8 @@ const sampul = [
   tengah("NIM 24040700063", { after: 600 }),
   tengah("Dosen Pengampu:", { after: 60 }),
   tengah("Mirza Surisno, M.Kom", { bold: true, after: 600 }),
-  new Paragraph({ alignment: AlignmentType.CENTER, spacing: { after: 1700 }, children: [new TextRun({ text: "Repositori: ", size: 22 }), tautan(REPO, { size: 22 })] }),
+  new Paragraph({ alignment: AlignmentType.CENTER, spacing: { after: 0 }, children: [new TextRun({ text: "Aplikasi: ", size: 22 }), tautan(APP, { size: 22 })] }),
+  new Paragraph({ alignment: AlignmentType.CENTER, spacing: { after: 1500 }, children: [new TextRun({ text: "Repositori: ", size: 22 }), tautan(REPO, { size: 22 })] }),
   tengah("PROGRAM STUDI TEKNIK INFORMATIKA", { bold: true, size: 26 }),
   tengah("FAKULTAS TEKNIK", { bold: true, size: 26 }),
   tengah("UNIVERSITAS MUHAMMADIYAH JAKARTA", { bold: true, size: 26 }),
