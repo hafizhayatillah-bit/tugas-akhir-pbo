@@ -1,0 +1,57 @@
+<html><head><link rel="stylesheet" href="common.css"><style>
+#f{position:relative;width:1000px;height:640px}
+.c{position:absolute;border:1.6px solid #222;border-radius:4px;background:#fff;font-size:12.5px}
+.c h{display:block;background:#222;color:#fff;text-align:center;font-weight:bold;padding:5px;font-size:14px}
+.c h small{display:block;font-weight:normal;font-size:11px;color:#ddd}
+.c div{padding:5px 8px;font-family:"Liberation Mono",monospace;line-height:1.45;white-space:pre}
+.c div+div{border-top:1px solid #999}
+.lbl{position:absolute;font-size:12px;font-style:italic;color:#333;background:#fff;padding:0 3px}
+svg{position:absolute;left:0;top:0}
+</style></head><body><div class="fig"><div id="f">
+<svg width="1000" height="640">
+<defs><marker id="tri" markerWidth="18" markerHeight="18" refX="15" refY="8" orient="auto" markerUnits="userSpaceOnUse"><path d="M1,1 L15,8 L1,15 Z" fill="#fff" stroke="#222" stroke-width="1.5"/></marker>
+<marker id="open" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto"><path d="M1,1 L10,6 L1,11" fill="none" stroke="#222" stroke-width="1.6"/></marker>
+<marker id="dia" markerWidth="18" markerHeight="12" refX="1" refY="6" orient="auto"><path d="M1,6 L8,1 L15,6 L8,11 Z" fill="#222"/></marker></defs>
+<g stroke="#222" stroke-width="1.6" fill="none">
+<path d="M165,440 L560,440"/><path d="M325,440 L325,319" marker-end="url(#tri)"/>
+<path d="M165,440 L165,470"/><path d="M560,440 L560,470"/>
+<path d="M700,118 L452,118" marker-end="url(#open)"/>
+<path d="M850,182 L850,384" marker-start="url(#dia)"/>
+<path d="M740,470 L705,470 L705,330 L672,330" marker-end="url(#open)"/>
+</g></svg>
+<div class="c" style="left:200px;top:20px;width:250px"><h>Menu<small>base class</small></h><div>MATA_UANG : str  (class attr.)
+kode, nama : str
+__harga : int  (private)
+stok, stok_minimum : int
+aktif : bool</div><div>harga  (getter / setter)
+kategori() : str
+daftar_opsi() : dict
+harga_satuan(opsi) : int
+tersedia(jumlah) : bool
+status_stok() : str
+kurangi_stok(), tambah_stok()
+to_dict(), __str__()</div></div>
+<div class="c" style="left:30px;top:470px;width:270px"><h>Makanan<small>extends Menu</small></h><div>pedas : bool</div><div>kategori()    &#8594; "Makanan"
+daftar_opsi() &#8594; OPSI_PORSI
+label_atribut(), ikon()</div></div>
+<div class="c" style="left:420px;top:470px;width:280px"><h>Minuman<small>extends Menu</small></h><div>dingin : bool</div><div>kategori()    &#8594; "Minuman"
+daftar_opsi() &#8594; OPSI_UKURAN
+label_atribut(), ikon()</div></div>
+<div class="c" style="left:700px;top:40px;width:280px"><h>ItemPesanan</h><div>menu : Menu
+jumlah : int
+opsi : str</div><div>harga_satuan  (property)
+subtotal  (property)</div></div>
+<div class="c" style="left:468px;top:262px;width:202px"><h>Pengaturan</h><div>pajak, diskon_* : float
+batas_belanja : int</div><div>validasi() : list
+from_dict(), to_dict()</div></div>
+<div class="c" style="left:740px;top:384px;width:250px"><h>Pesanan</h><div>member : bool
+items : list[ItemPesanan]
+atur : Pengaturan</div><div>tambah_item(), ubah_jumlah()
+subtotal(), persen_diskon()
+nilai_diskon(), nilai_pajak()
+total() : int</div></div>
+<span class="lbl" style="left:335px;top:412px">inheritance</span>
+<span class="lbl" style="left:520px;top:96px">association</span>
+<span class="lbl" style="left:858px;top:280px">composition 1..*</span>
+<span class="lbl" style="left:678px;top:305px">uses</span>
+</div></div></body></html>
