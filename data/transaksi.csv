@@ -1,10 +1,353 @@
 kode,waktu,pelanggan,member,metode,jumlah_barang,item,subtotal,diskon,pajak,total
-TRX20261207213600,2026-12-07 21:36:00,Raka,Ya,QRIS,3,Kopi Susu Gula Aren (Large) x2; Roti Bakar Coklat Keju (Normal) x1,64000,6400,5800,63400
-TRX20261208012900,2026-12-08 01:29:00,Salsa,Tidak,Tunai,3,Matcha Latte (Regular) x1; Kentang Goreng (Normal) x2,52000,0,5200,57200
-TRX20261209012200,2026-12-09 01:22:00,Dimas,Ya,Kartu Debit,8,Nasi Goreng Spesial (Jumbo) x3; Kopi Susu Gula Aren (Regular) x3; Es Lemon Tea (Large) x2,183000,27400,15600,171200
-TRX20261210011500,2026-12-10 01:15:00,Nabila,Tidak,QRIS,2,Americano (Regular) x2,30000,0,3000,33000
-TRX20261211000800,2026-12-11 00:08:00,Fajar,Tidak,Tunai,7,Ayam Geprek Sambal Matah (Normal) x2; Teh Tarik (Regular) x2; Mie Ayam Bakso (Jumbo) x1; Kopi Susu Gula Aren (Large) x2,154000,7700,14600,160900
-TRX20261211230100,2026-12-11 23:01:00,Aulia,Ya,QRIS,3,Kopi Susu Gula Aren (Regular) x1; Matcha Latte (Large) x2,72000,7200,6500,71300
-TRX20261212235400,2026-12-12 23:54:00,Bima,Tidak,Tunai,2,Nasi Goreng Spesial (Normal) x1; Es Lemon Tea (Regular) x1,35000,0,3500,38500
-TRX20261213214700,2026-12-13 21:47:00,Citra,Ya,Kartu Debit,5,Matcha Latte (Regular) x2; Roti Bakar Coklat Keju (Normal) x2; Kopi Susu Gula Aren (Large) x1,103000,10300,9300,102000
-TRX20261214004000,2026-12-14 00:40:00,Yoga,Tidak,Tunai,2,Mie Ayam Bakso (Normal) x1; Teh Tarik (Regular) x1,34000,0,3400,37400
+DMO20261115070100,2026-11-15 07:01:00,Gilang,Ya,Kartu Debit,5,Matcha Latte (Regular) x2; Ayam Geprek Sambal Matah (Jumbo) x3,149000,14900,13400,147500
+DMO20261115090202,2026-11-15 09:02:00,Bima,Ya,Tunai,7,Mie Ayam Bakso (Normal) x3; Ayam Geprek Sambal Matah (Jumbo) x2; Es Lemon Tea (Large) x1; Matcha Latte (Regular) x1,173000,26000,14700,161700
+DMO20261115091001,2026-11-15 09:10:00,Rizky,Tidak,Tunai,3,Teh Tarik (Large) x3,51000,0,5100,56100
+DMO20261115105003,2026-11-15 10:50:00,Fajar,Tidak,Kartu Debit,5,Matcha Latte (Regular) x3; Kentang Goreng (Jumbo) x2,112000,0,11200,123200
+DMO20261115114804,2026-11-15 11:48:00,Citra,Tidak,QRIS,3,Mie Ayam Bakso (Normal) x3,66000,0,6600,72600
+DMO20261115124105,2026-11-15 12:41:00,Tiara,Tidak,Kartu Debit,4,Kentang Goreng (Normal) x2; Ayam Geprek Sambal Matah (Jumbo) x2,100000,0,10000,110000
+DMO20261115131606,2026-11-15 13:16:00,Aulia,Tidak,Tunai,2,Kopi Susu Gula Aren (Regular) x1; Kentang Goreng (Jumbo) x1,41000,0,4100,45100
+DMO20261115152807,2026-11-15 15:28:00,Farhan,Tidak,Tunai,1,Nasi Goreng Spesial (Jumbo) x1,33000,0,3300,36300
+DMO20261115162310,2026-11-15 16:23:00,Rizky,Tidak,QRIS,1,Americano (Large) x1,20000,0,2000,22000
+DMO20261115165108,2026-11-15 16:51:00,Adit,Tidak,QRIS,3,Teh Tarik (Large) x1; Americano (Large) x1; Es Lemon Tea (Regular) x1,47000,0,4700,51700
+DMO20261115165809,2026-11-15 16:58:00,Dimas,Tidak,Tunai,8,Nasi Goreng Spesial (Jumbo) x3; Ayam Geprek Sambal Matah (Jumbo) x2; Es Lemon Tea (Large) x1; Kopi Susu Gula Aren (Large) x2,230000,11500,21800,240300
+DMO20261115170411,2026-11-15 17:04:00,Aulia,Tidak,Kartu Debit,3,Teh Tarik (Regular) x3,36000,0,3600,39600
+DMO20261115170812,2026-11-15 17:08:00,Aulia,Tidak,Kartu Debit,1,Mie Ayam Bakso (Normal) x1,22000,0,2200,24200
+DMO20261115193513,2026-11-15 19:35:00,Intan,Ya,Tunai,2,Ayam Geprek Sambal Matah (Normal) x1; Mie Ayam Bakso (Normal) x1,49000,4900,4400,48500
+DMO20261115213314,2026-11-15 21:33:00,Intan,Tidak,QRIS,4,Ayam Geprek Sambal Matah (Jumbo) x2; Matcha Latte (Regular) x2,114000,0,11400,125400
+DMO20261116090600,2026-11-16 09:06:00,Laras,Tidak,Kartu Debit,6,Es Lemon Tea (Regular) x1; Kentang Goreng (Jumbo) x1; Ayam Geprek Sambal Matah (Jumbo) x2; Teh Tarik (Large) x2,137000,0,13700,150700
+DMO20261116092901,2026-11-16 09:29:00,Fajar,Tidak,QRIS,1,Roti Bakar Coklat Keju (Normal) x1,18000,0,1800,19800
+DMO20261116121702,2026-11-16 12:17:00,Laras,Tidak,Kartu Debit,4,Es Lemon Tea (Regular) x1; Kentang Goreng (Jumbo) x1; Kopi Susu Gula Aren (Large) x2,79000,0,7900,86900
+DMO20261116131503,2026-11-16 13:15:00,Putri,Tidak,QRIS,3,Ayam Geprek Sambal Matah (Jumbo) x1; Kentang Goreng (Normal) x1; Kopi Susu Gula Aren (Large) x1,73000,0,7300,80300
+DMO20261116145904,2026-11-16 14:59:00,Farhan,Tidak,Tunai,2,Matcha Latte (Regular) x1; Americano (Regular) x1,37000,0,3700,40700
+DMO20261116164905,2026-11-16 16:49:00,Laras,Tidak,Tunai,5,Mie Ayam Bakso (Normal) x3; Kopi Susu Gula Aren (Regular) x1; Kentang Goreng (Normal) x1,99000,0,9900,108900
+DMO20261116183906,2026-11-16 18:39:00,Putri,Ya,QRIS,4,Matcha Latte (Regular) x1; Ayam Geprek Sambal Matah (Normal) x2; Roti Bakar Coklat Keju (Normal) x1,94000,9400,8500,93100
+DMO20261116200007,2026-11-16 20:00:00,Citra,Tidak,Kartu Debit,4,Matcha Latte (Regular) x2; Roti Bakar Coklat Keju (Jumbo) x2,96000,0,9600,105600
+DMO20261117081600,2026-11-17 08:16:00,Intan,Tidak,Tunai,6,Nasi Goreng Spesial (Normal) x1; Matcha Latte (Regular) x2; Kopi Susu Gula Aren (Regular) x3,123000,0,12300,135300
+DMO20261117091203,2026-11-17 09:12:00,Nabila,Ya,Tunai,3,Ayam Geprek Sambal Matah (Normal) x1; Kentang Goreng (Jumbo) x1; Matcha Latte (Regular) x1,72000,7200,6500,71300
+DMO20261117092302,2026-11-17 09:23:00,Intan,Tidak,QRIS,1,Roti Bakar Coklat Keju (Jumbo) x1,26000,0,2600,28600
+DMO20261117094801,2026-11-17 09:48:00,Raka,Tidak,QRIS,10,Roti Bakar Coklat Keju (Normal) x2; Teh Tarik (Large) x3; Mie Ayam Bakso (Jumbo) x3; Ayam Geprek Sambal Matah (Normal) x2,231000,11600,21900,241300
+DMO20261117133304,2026-11-17 13:33:00,Nabila,Ya,Tunai,6,Nasi Goreng Spesial (Jumbo) x2; Roti Bakar Coklat Keju (Normal) x1; Kopi Susu Gula Aren (Regular) x1; Matcha Latte (Large) x2,156000,23400,13300,145900
+DMO20261117155205,2026-11-17 15:52:00,Yoga,Tidak,QRIS,2,Mie Ayam Bakso (Jumbo) x2,60000,0,6000,66000
+DMO20261117162006,2026-11-17 16:20:00,Nabila,Tidak,Tunai,1,Americano (Regular) x1,15000,0,1500,16500
+DMO20261117163107,2026-11-17 16:31:00,Nabila,Tidak,QRIS,1,Es Lemon Tea (Large) x1,15000,0,1500,16500
+DMO20261117173008,2026-11-17 17:30:00,Nabila,Ya,Tunai,5,Es Lemon Tea (Regular) x1; Americano (Regular) x1; Teh Tarik (Regular) x2; Kentang Goreng (Normal) x1,64000,6400,5800,63400
+DMO20261117205809,2026-11-17 20:58:00,Farhan,Tidak,Tunai,1,Ayam Geprek Sambal Matah (Normal) x1,27000,0,2700,29700
+DMO20261117215810,2026-11-17 21:58:00,Adit,Ya,QRIS,2,Es Lemon Tea (Large) x2,30000,3000,2700,29700
+DMO20261118093500,2026-11-18 09:35:00,Citra,Tidak,QRIS,2,Kentang Goreng (Jumbo) x2,46000,0,4600,50600
+DMO20261118115501,2026-11-18 11:55:00,Nabila,Tidak,Kartu Debit,4,Nasi Goreng Spesial (Normal) x2; Ayam Geprek Sambal Matah (Normal) x2,104000,0,10400,114400
+DMO20261118120802,2026-11-18 12:08:00,Bima,Tidak,QRIS,11,Kopi Susu Gula Aren (Regular) x3; Roti Bakar Coklat Keju (Jumbo) x2; Nasi Goreng Spesial (Normal) x3; Mie Ayam Bakso (Normal) x3,247000,12400,23500,258100
+DMO20261118145603,2026-11-18 14:56:00,Tiara,Tidak,Tunai,6,Kentang Goreng (Jumbo) x3; Es Lemon Tea (Large) x2; Teh Tarik (Large) x1,116000,0,11600,127600
+DMO20261118155804,2026-11-18 15:58:00,Intan,Tidak,Tunai,3,Es Lemon Tea (Large) x2; Kentang Goreng (Normal) x1,45000,0,4500,49500
+DMO20261118162005,2026-11-18 16:20:00,Fajar,Ya,Kartu Debit,2,Roti Bakar Coklat Keju (Normal) x1; Kentang Goreng (Jumbo) x1,41000,4100,3700,40600
+DMO20261118171606,2026-11-18 17:16:00,Rizky,Ya,QRIS,1,Kopi Susu Gula Aren (Large) x1,23000,2300,2100,22800
+DMO20261118172707,2026-11-18 17:27:00,Farhan,Tidak,QRIS,2,Roti Bakar Coklat Keju (Jumbo) x1; Teh Tarik (Large) x1,43000,0,4300,47300
+DMO20261118205208,2026-11-18 20:52:00,Adit,Tidak,QRIS,2,Kentang Goreng (Normal) x2,30000,0,3000,33000
+DMO20261119081400,2026-11-19 08:14:00,Nadia,Tidak,QRIS,6,Ayam Geprek Sambal Matah (Normal) x3; Americano (Regular) x1; Es Lemon Tea (Large) x1; Roti Bakar Coklat Keju (Normal) x1,129000,0,12900,141900
+DMO20261119081702,2026-11-19 08:17:00,Rizky,Tidak,QRIS,3,Roti Bakar Coklat Keju (Normal) x2; Matcha Latte (Regular) x1,58000,0,5800,63800
+DMO20261119084201,2026-11-19 08:42:00,Fajar,Tidak,QRIS,1,Kopi Susu Gula Aren (Regular) x1,18000,0,1800,19800
+DMO20261119091603,2026-11-19 09:16:00,Dimas,Tidak,Tunai,7,Roti Bakar Coklat Keju (Normal) x2; Kentang Goreng (Normal) x1; Mie Ayam Bakso (Normal) x2; Matcha Latte (Regular) x2,139000,0,13900,152900
+DMO20261119113604,2026-11-19 11:36:00,Putri,Tidak,QRIS,6,Nasi Goreng Spesial (Normal) x1; Kentang Goreng (Normal) x3; Roti Bakar Coklat Keju (Normal) x2,106000,0,10600,116600
+DMO20261119152505,2026-11-19 15:25:00,Rizky,Tidak,Kartu Debit,1,Kopi Susu Gula Aren (Large) x1,23000,0,2300,25300
+DMO20261119170606,2026-11-19 17:06:00,Citra,Tidak,Tunai,1,Ayam Geprek Sambal Matah (Jumbo) x1,35000,0,3500,38500
+DMO20261119190907,2026-11-19 19:09:00,Dimas,Tidak,QRIS,3,Kentang Goreng (Jumbo) x1; Es Lemon Tea (Large) x2,53000,0,5300,58300
+DMO20261120115000,2026-11-20 11:50:00,Aulia,Ya,Tunai,3,Americano (Regular) x3,45000,4500,4000,44500
+DMO20261120120404,2026-11-20 12:04:00,Bima,Tidak,Tunai,2,Kopi Susu Gula Aren (Regular) x1; Kentang Goreng (Normal) x1,33000,0,3300,36300
+DMO20261120123703,2026-11-20 12:37:00,Gilang,Tidak,QRIS,2,Es Lemon Tea (Large) x2,30000,0,3000,33000
+DMO20261120123902,2026-11-20 12:39:00,Nadia,Tidak,QRIS,2,Mie Ayam Bakso (Jumbo) x1; Americano (Regular) x1,45000,0,4500,49500
+DMO20261120124101,2026-11-20 12:41:00,Laras,Ya,Tunai,4,Teh Tarik (Large) x1; Matcha Latte (Large) x1; Kopi Susu Gula Aren (Large) x1; Es Lemon Tea (Large) x1,82000,8200,7400,81200
+DMO20261120133006,2026-11-20 13:30:00,Adit,Tidak,QRIS,6,Ayam Geprek Sambal Matah (Normal) x1; Mie Ayam Bakso (Jumbo) x1; Matcha Latte (Large) x2; Americano (Regular) x2,141000,0,14100,155100
+DMO20261120134305,2026-11-20 13:43:00,Rizky,Tidak,Tunai,8,Matcha Latte (Regular) x1; Roti Bakar Coklat Keju (Normal) x3; Nasi Goreng Spesial (Jumbo) x2; Ayam Geprek Sambal Matah (Jumbo) x2,212000,10600,20100,221500
+DMO20261120141207,2026-11-20 14:12:00,Putri,Tidak,Kartu Debit,3,Roti Bakar Coklat Keju (Normal) x1; Mie Ayam Bakso (Normal) x2,62000,0,6200,68200
+DMO20261120163608,2026-11-20 16:36:00,Yoga,Ya,Kartu Debit,3,Nasi Goreng Spesial (Normal) x3,75000,7500,6800,74300
+DMO20261120171609,2026-11-20 17:16:00,Gilang,Ya,Tunai,2,Americano (Large) x2,40000,4000,3600,39600
+DMO20261121083700,2026-11-21 08:37:00,Putri,Ya,QRIS,4,Nasi Goreng Spesial (Normal) x1; Ayam Geprek Sambal Matah (Normal) x1; Matcha Latte (Regular) x2,96000,9600,8600,95000
+DMO20261121085301,2026-11-21 08:53:00,Aulia,Tidak,QRIS,3,Matcha Latte (Large) x1; Roti Bakar Coklat Keju (Normal) x2,63000,0,6300,69300
+DMO20261121103102,2026-11-21 10:31:00,Intan,Ya,QRIS,1,Americano (Regular) x1,15000,1500,1400,14900
+DMO20261121124404,2026-11-21 12:44:00,Raka,Tidak,Tunai,1,Matcha Latte (Large) x1,27000,0,2700,29700
+DMO20261121124803,2026-11-21 12:48:00,Adit,Tidak,Tunai,2,Teh Tarik (Regular) x2,24000,0,2400,26400
+DMO20261121124805,2026-11-21 12:48:00,Nabila,Tidak,QRIS,1,Ayam Geprek Sambal Matah (Normal) x1,27000,0,2700,29700
+DMO20261121131607,2026-11-21 13:16:00,Farhan,Ya,QRIS,4,Teh Tarik (Regular) x2; Ayam Geprek Sambal Matah (Jumbo) x2,94000,9400,8500,93100
+DMO20261121133108,2026-11-21 13:31:00,Bima,Tidak,Tunai,3,Kopi Susu Gula Aren (Large) x3,69000,0,6900,75900
+DMO20261121134506,2026-11-21 13:45:00,Rizky,Tidak,QRIS,6,Teh Tarik (Large) x3; Nasi Goreng Spesial (Normal) x1; Roti Bakar Coklat Keju (Normal) x1; Kentang Goreng (Jumbo) x1,117000,0,11700,128700
+DMO20261121172509,2026-11-21 17:25:00,Intan,Tidak,QRIS,3,Kopi Susu Gula Aren (Large) x1; Matcha Latte (Large) x1; Kentang Goreng (Jumbo) x1,73000,0,7300,80300
+DMO20261121181310,2026-11-21 18:13:00,Dimas,Ya,QRIS,4,Roti Bakar Coklat Keju (Jumbo) x3; Nasi Goreng Spesial (Jumbo) x1,111000,11100,10000,109900
+DMO20261121190212,2026-11-21 19:02:00,Intan,Ya,QRIS,3,Es Lemon Tea (Regular) x1; Matcha Latte (Large) x2,64000,6400,5800,63400
+DMO20261121190413,2026-11-21 19:04:00,Intan,Tidak,QRIS,2,Mie Ayam Bakso (Jumbo) x1; Kentang Goreng (Normal) x1,45000,0,4500,49500
+DMO20261121193211,2026-11-21 19:32:00,Raka,Tidak,Kartu Debit,2,Teh Tarik (Regular) x1; Es Lemon Tea (Regular) x1,22000,0,2200,24200
+DMO20261121212315,2026-11-21 21:23:00,Tiara,Tidak,QRIS,1,Kentang Goreng (Jumbo) x1,23000,0,2300,25300
+DMO20261121212914,2026-11-21 21:29:00,Putri,Ya,QRIS,3,Ayam Geprek Sambal Matah (Jumbo) x3,105000,10500,9400,103900
+DMO20261122092900,2026-11-22 09:29:00,Dimas,Ya,QRIS,3,Es Lemon Tea (Large) x1; Kopi Susu Gula Aren (Large) x2,61000,6100,5500,60400
+DMO20261122122702,2026-11-22 12:27:00,Dimas,Ya,Tunai,3,Ayam Geprek Sambal Matah (Normal) x1; Mie Ayam Bakso (Normal) x2,71000,7100,6400,70300
+DMO20261122122901,2026-11-22 12:29:00,Salsa,Ya,QRIS,3,Americano (Large) x2; Nasi Goreng Spesial (Jumbo) x1,73000,7300,6600,72300
+DMO20261122134003,2026-11-22 13:40:00,Putri,Ya,QRIS,2,Matcha Latte (Regular) x2,44000,4400,4000,43600
+DMO20261122172804,2026-11-22 17:28:00,Intan,Tidak,QRIS,4,Roti Bakar Coklat Keju (Jumbo) x3; Kentang Goreng (Jumbo) x1,101000,0,10100,111100
+DMO20261122181307,2026-11-22 18:13:00,Tiara,Tidak,Tunai,2,Americano (Regular) x2,30000,0,3000,33000
+DMO20261122181705,2026-11-22 18:17:00,Farhan,Ya,Tunai,4,Es Lemon Tea (Regular) x2; Nasi Goreng Spesial (Jumbo) x1; Mie Ayam Bakso (Jumbo) x1,83000,8300,7500,82200
+DMO20261122184206,2026-11-22 18:42:00,Rizky,Tidak,Tunai,4,Kopi Susu Gula Aren (Regular) x3; Matcha Latte (Large) x1,81000,0,8100,89100
+DMO20261122192608,2026-11-22 19:26:00,Yoga,Tidak,Kartu Debit,2,Ayam Geprek Sambal Matah (Normal) x1; Americano (Large) x1,47000,0,4700,51700
+DMO20261122195509,2026-11-22 19:55:00,Nabila,Tidak,Tunai,4,Roti Bakar Coklat Keju (Normal) x1; Americano (Large) x1; Matcha Latte (Regular) x2,82000,0,8200,90200
+DMO20261122203710,2026-11-22 20:37:00,Citra,Tidak,QRIS,2,Nasi Goreng Spesial (Jumbo) x1; Kentang Goreng (Jumbo) x1,56000,0,5600,61600
+DMO20261123070700,2026-11-23 07:07:00,Yoga,Tidak,QRIS,1,Matcha Latte (Regular) x1,22000,0,2200,24200
+DMO20261123081902,2026-11-23 08:19:00,Gilang,Tidak,Tunai,7,Roti Bakar Coklat Keju (Jumbo) x3; Americano (Regular) x2; Kentang Goreng (Normal) x1; Ayam Geprek Sambal Matah (Jumbo) x1,158000,7900,15000,165100
+DMO20261123084601,2026-11-23 08:46:00,Farhan,Tidak,Kartu Debit,5,Roti Bakar Coklat Keju (Jumbo) x2; Matcha Latte (Large) x1; Mie Ayam Bakso (Jumbo) x2,139000,0,13900,152900
+DMO20261123110504,2026-11-23 11:05:00,Gilang,Ya,Tunai,3,Kopi Susu Gula Aren (Large) x1; Mie Ayam Bakso (Normal) x2,67000,6700,6000,66300
+DMO20261123113203,2026-11-23 11:32:00,Citra,Tidak,QRIS,1,Es Lemon Tea (Regular) x1,10000,0,1000,11000
+DMO20261123113405,2026-11-23 11:34:00,Nadia,Tidak,Kartu Debit,2,Kentang Goreng (Jumbo) x2,46000,0,4600,50600
+DMO20261123124506,2026-11-23 12:45:00,Tiara,Tidak,Tunai,3,Ayam Geprek Sambal Matah (Jumbo) x3,105000,0,10500,115500
+DMO20261123142207,2026-11-23 14:22:00,Laras,Tidak,QRIS,5,Es Lemon Tea (Regular) x2; Teh Tarik (Regular) x1; Mie Ayam Bakso (Normal) x2,76000,0,7600,83600
+DMO20261123162408,2026-11-23 16:24:00,Nadia,Tidak,QRIS,7,Nasi Goreng Spesial (Jumbo) x1; Matcha Latte (Regular) x2; Es Lemon Tea (Regular) x3; Kopi Susu Gula Aren (Regular) x1,125000,0,12500,137500
+DMO20261123170810,2026-11-23 17:08:00,Adit,Ya,Kartu Debit,5,Ayam Geprek Sambal Matah (Normal) x1; Nasi Goreng Spesial (Normal) x2; Es Lemon Tea (Regular) x2,97000,9700,8700,96000
+DMO20261123171209,2026-11-23 17:12:00,Fajar,Tidak,Kartu Debit,3,Kopi Susu Gula Aren (Large) x3,69000,0,6900,75900
+DMO20261123182211,2026-11-23 18:22:00,Gilang,Tidak,QRIS,3,Kopi Susu Gula Aren (Large) x1; Ayam Geprek Sambal Matah (Jumbo) x2,93000,0,9300,102300
+DMO20261123190913,2026-11-23 19:09:00,Aulia,Tidak,Kartu Debit,2,Roti Bakar Coklat Keju (Jumbo) x2,52000,0,5200,57200
+DMO20261123195912,2026-11-23 19:59:00,Fajar,Ya,QRIS,3,Americano (Regular) x2; Nasi Goreng Spesial (Normal) x1,55000,5500,5000,54500
+DMO20261124081001,2026-11-24 08:10:00,Putri,Tidak,Kartu Debit,3,Teh Tarik (Large) x2; Es Lemon Tea (Large) x1,49000,0,4900,53900
+DMO20261124082800,2026-11-24 08:28:00,Aulia,Tidak,Kartu Debit,5,Nasi Goreng Spesial (Jumbo) x1; Roti Bakar Coklat Keju (Jumbo) x1; Kopi Susu Gula Aren (Regular) x1; Es Lemon Tea (Large) x2,107000,0,10700,117700
+DMO20261124125902,2026-11-24 12:59:00,Citra,Tidak,Tunai,9,Ayam Geprek Sambal Matah (Normal) x3; Matcha Latte (Regular) x2; Es Lemon Tea (Large) x2; Nasi Goreng Spesial (Jumbo) x2,221000,11000,21000,231000
+DMO20261124135303,2026-11-24 13:53:00,Nadia,Tidak,Tunai,6,Matcha Latte (Regular) x1; Nasi Goreng Spesial (Jumbo) x1; Americano (Large) x3; Roti Bakar Coklat Keju (Jumbo) x1,141000,0,14100,155100
+DMO20261124160304,2026-11-24 16:03:00,Citra,Tidak,QRIS,5,Nasi Goreng Spesial (Normal) x3; Matcha Latte (Large) x1; Teh Tarik (Regular) x1,114000,0,11400,125400
+DMO20261124165505,2026-11-24 16:55:00,Citra,Tidak,QRIS,6,Matcha Latte (Large) x1; Roti Bakar Coklat Keju (Normal) x1; Es Lemon Tea (Regular) x2; Mie Ayam Bakso (Jumbo) x2,125000,0,12500,137500
+DMO20261124170706,2026-11-24 17:07:00,Fajar,Ya,QRIS,1,Kentang Goreng (Normal) x1,15000,1500,1400,14900
+DMO20261125074700,2026-11-25 07:47:00,Fajar,Ya,QRIS,8,Mie Ayam Bakso (Jumbo) x1; Kopi Susu Gula Aren (Large) x3; Kentang Goreng (Jumbo) x3; Ayam Geprek Sambal Matah (Normal) x1,195000,29200,16600,182400
+DMO20261125120201,2026-11-25 12:02:00,Tiara,Tidak,Kartu Debit,2,Americano (Regular) x2,30000,0,3000,33000
+DMO20261125130502,2026-11-25 13:05:00,Nabila,Tidak,QRIS,3,Es Lemon Tea (Large) x1; Teh Tarik (Large) x1; Matcha Latte (Large) x1,59000,0,5900,64900
+DMO20261125140503,2026-11-25 14:05:00,Farhan,Ya,Kartu Debit,1,Nasi Goreng Spesial (Jumbo) x1,33000,3300,3000,32700
+DMO20261125145204,2026-11-25 14:52:00,Tiara,Tidak,Tunai,7,Teh Tarik (Regular) x3; Es Lemon Tea (Regular) x2; Kentang Goreng (Normal) x2,86000,0,8600,94600
+DMO20261125155605,2026-11-25 15:56:00,Rizky,Tidak,Tunai,1,Nasi Goreng Spesial (Jumbo) x1,33000,0,3300,36300
+DMO20261125173407,2026-11-25 17:34:00,Rizky,Tidak,Kartu Debit,2,Matcha Latte (Regular) x1; Teh Tarik (Regular) x1,34000,0,3400,37400
+DMO20261125174706,2026-11-25 17:47:00,Salsa,Tidak,Kartu Debit,2,Americano (Regular) x1; Ayam Geprek Sambal Matah (Jumbo) x1,50000,0,5000,55000
+DMO20261125184108,2026-11-25 18:41:00,Raka,Tidak,Kartu Debit,2,Es Lemon Tea (Large) x2,30000,0,3000,33000
+DMO20261125185209,2026-11-25 18:52:00,Dimas,Ya,Kartu Debit,6,Es Lemon Tea (Large) x1; Nasi Goreng Spesial (Jumbo) x2; Americano (Large) x2; Teh Tarik (Regular) x1,133000,13300,12000,131700
+DMO20261125201810,2026-11-25 20:18:00,Putri,Tidak,QRIS,5,Ayam Geprek Sambal Matah (Normal) x2; Nasi Goreng Spesial (Normal) x3,129000,0,12900,141900
+DMO20261125211911,2026-11-25 21:19:00,Tiara,Tidak,Tunai,2,Matcha Latte (Regular) x2,44000,0,4400,48400
+DMO20261126082101,2026-11-26 08:21:00,Aulia,Tidak,Tunai,2,Americano (Large) x2,40000,0,4000,44000
+DMO20261126082600,2026-11-26 08:26:00,Raka,Tidak,QRIS,4,Ayam Geprek Sambal Matah (Normal) x1; Americano (Large) x1; Mie Ayam Bakso (Normal) x1; Roti Bakar Coklat Keju (Normal) x1,87000,0,8700,95700
+DMO20261126083202,2026-11-26 08:32:00,Rizky,Tidak,Tunai,4,Es Lemon Tea (Regular) x2; Kentang Goreng (Normal) x2,50000,0,5000,55000
+DMO20261126103603,2026-11-26 10:36:00,Laras,Ya,Tunai,4,Nasi Goreng Spesial (Jumbo) x1; Americano (Regular) x3,78000,7800,7000,77200
+DMO20261126121904,2026-11-26 12:19:00,Farhan,Tidak,QRIS,2,Americano (Large) x2,40000,0,4000,44000
+DMO20261126121905,2026-11-26 12:19:00,Salsa,Ya,Kartu Debit,2,Matcha Latte (Regular) x2,44000,4400,4000,43600
+DMO20261126124806,2026-11-26 12:48:00,Dimas,Tidak,QRIS,3,Ayam Geprek Sambal Matah (Jumbo) x2; Kentang Goreng (Jumbo) x1,93000,0,9300,102300
+DMO20261126131307,2026-11-26 13:13:00,Tiara,Tidak,Tunai,4,Nasi Goreng Spesial (Jumbo) x1; Kentang Goreng (Normal) x3,78000,0,7800,85800
+DMO20261126131408,2026-11-26 13:14:00,Farhan,Tidak,QRIS,4,Americano (Large) x3; Kentang Goreng (Jumbo) x1,83000,0,8300,91300
+DMO20261126145309,2026-11-26 14:53:00,Citra,Tidak,QRIS,2,Matcha Latte (Large) x1; Kentang Goreng (Normal) x1,42000,0,4200,46200
+DMO20261126154410,2026-11-26 15:44:00,Gilang,Tidak,QRIS,4,Nasi Goreng Spesial (Normal) x1; Mie Ayam Bakso (Normal) x1; Es Lemon Tea (Large) x2,77000,0,7700,84700
+DMO20261126155311,2026-11-26 15:53:00,Yoga,Tidak,QRIS,6,Teh Tarik (Large) x1; Kopi Susu Gula Aren (Regular) x2; Mie Ayam Bakso (Normal) x3,119000,0,11900,130900
+DMO20261126162013,2026-11-26 16:20:00,Yoga,Ya,QRIS,3,Teh Tarik (Regular) x2; Matcha Latte (Large) x1,51000,5100,4600,50500
+DMO20261126162712,2026-11-26 16:27:00,Laras,Ya,QRIS,3,Ayam Geprek Sambal Matah (Normal) x2; Teh Tarik (Large) x1,71000,7100,6400,70300
+DMO20261127082400,2026-11-27 08:24:00,Rizky,Ya,Kartu Debit,8,Kentang Goreng (Normal) x3; Roti Bakar Coklat Keju (Normal) x1; Kopi Susu Gula Aren (Regular) x2; Matcha Latte (Large) x2,153000,23000,13000,143000
+DMO20261127085601,2026-11-27 08:56:00,Gilang,Ya,Kartu Debit,7,Es Lemon Tea (Large) x3; Kopi Susu Gula Aren (Large) x2; Nasi Goreng Spesial (Normal) x2,141000,14100,12700,139600
+DMO20261127122204,2026-11-27 12:22:00,Rizky,Tidak,Tunai,2,Americano (Regular) x2,30000,0,3000,33000
+DMO20261127123103,2026-11-27 12:31:00,Tiara,Ya,QRIS,7,Es Lemon Tea (Regular) x1; Kopi Susu Gula Aren (Large) x1; Kentang Goreng (Normal) x3; Ayam Geprek Sambal Matah (Normal) x2,132000,13200,11900,130700
+DMO20261127123506,2026-11-27 12:35:00,Intan,Ya,QRIS,6,Americano (Large) x2; Teh Tarik (Regular) x2; Matcha Latte (Large) x2,118000,11800,10600,116800
+DMO20261127123702,2026-11-27 12:37:00,Citra,Tidak,QRIS,3,Kopi Susu Gula Aren (Regular) x1; Es Lemon Tea (Regular) x2,38000,0,3800,41800
+DMO20261127125405,2026-11-27 12:54:00,Nabila,Tidak,Tunai,4,Teh Tarik (Regular) x2; Americano (Regular) x1; Nasi Goreng Spesial (Jumbo) x1,72000,0,7200,79200
+DMO20261127132507,2026-11-27 13:25:00,Putri,Tidak,Tunai,4,Nasi Goreng Spesial (Jumbo) x2; Americano (Large) x2,106000,0,10600,116600
+DMO20261127153008,2026-11-27 15:30:00,Tiara,Tidak,QRIS,3,Mie Ayam Bakso (Normal) x3,66000,0,6600,72600
+DMO20261127163609,2026-11-27 16:36:00,Dimas,Tidak,QRIS,6,Ayam Geprek Sambal Matah (Jumbo) x1; Matcha Latte (Regular) x2; Kentang Goreng (Normal) x2; Mie Ayam Bakso (Jumbo) x1,139000,0,13900,152900
+DMO20261127184810,2026-11-27 18:48:00,Gilang,Tidak,Tunai,2,Ayam Geprek Sambal Matah (Normal) x2,54000,0,5400,59400
+DMO20261127212811,2026-11-27 21:28:00,Salsa,Tidak,Tunai,2,Kentang Goreng (Normal) x1; Kopi Susu Gula Aren (Large) x1,38000,0,3800,41800
+DMO20261128083700,2026-11-28 08:37:00,Rizky,Tidak,Kartu Debit,2,Americano (Regular) x1; Roti Bakar Coklat Keju (Jumbo) x1,41000,0,4100,45100
+DMO20261128091401,2026-11-28 09:14:00,Tiara,Tidak,Tunai,3,Kopi Susu Gula Aren (Large) x2; Mie Ayam Bakso (Normal) x1,68000,0,6800,74800
+DMO20261128113602,2026-11-28 11:36:00,Laras,Ya,Kartu Debit,2,Kopi Susu Gula Aren (Large) x1; Teh Tarik (Large) x1,40000,4000,3600,39600
+DMO20261128124303,2026-11-28 12:43:00,Citra,Tidak,Tunai,6,Teh Tarik (Large) x3; Mie Ayam Bakso (Normal) x1; Matcha Latte (Regular) x2,117000,0,11700,128700
+DMO20261128131006,2026-11-28 13:10:00,Putri,Ya,Kartu Debit,4,Nasi Goreng Spesial (Jumbo) x3; Roti Bakar Coklat Keju (Normal) x1,117000,11700,10500,115800
+DMO20261128132304,2026-11-28 13:23:00,Gilang,Ya,Kartu Debit,2,Teh Tarik (Large) x2,34000,3400,3100,33700
+DMO20261128133305,2026-11-28 13:33:00,Tiara,Tidak,QRIS,4,Mie Ayam Bakso (Jumbo) x3; Ayam Geprek Sambal Matah (Jumbo) x1,125000,0,12500,137500
+DMO20261128142607,2026-11-28 14:26:00,Intan,Tidak,QRIS,2,Teh Tarik (Large) x2,34000,0,3400,37400
+DMO20261128154608,2026-11-28 15:46:00,Tiara,Tidak,Tunai,2,Kentang Goreng (Normal) x1; Matcha Latte (Large) x1,42000,0,4200,46200
+DMO20261128161609,2026-11-28 16:16:00,Intan,Ya,QRIS,9,Mie Ayam Bakso (Jumbo) x3; Es Lemon Tea (Regular) x2; Matcha Latte (Regular) x1; Nasi Goreng Spesial (Jumbo) x3,231000,34600,19600,216000
+DMO20261128164510,2026-11-28 16:45:00,Rizky,Tidak,QRIS,8,Roti Bakar Coklat Keju (Jumbo) x2; Teh Tarik (Regular) x1; Ayam Geprek Sambal Matah (Jumbo) x2; Es Lemon Tea (Large) x3,179000,9000,17000,187000
+DMO20261128165911,2026-11-28 16:59:00,Intan,Tidak,QRIS,3,Nasi Goreng Spesial (Jumbo) x2; Ayam Geprek Sambal Matah (Jumbo) x1,101000,0,10100,111100
+DMO20261128170812,2026-11-28 17:08:00,Nadia,Tidak,QRIS,4,Roti Bakar Coklat Keju (Normal) x2; Es Lemon Tea (Large) x1; Mie Ayam Bakso (Jumbo) x1,81000,0,8100,89100
+DMO20261128175513,2026-11-28 17:55:00,Intan,Tidak,QRIS,2,Nasi Goreng Spesial (Jumbo) x2,66000,0,6600,72600
+DMO20261128181614,2026-11-28 18:16:00,Fajar,Tidak,Tunai,4,Matcha Latte (Large) x2; Nasi Goreng Spesial (Normal) x1; Teh Tarik (Regular) x1,91000,0,9100,100100
+DMO20261128203515,2026-11-28 20:35:00,Raka,Tidak,QRIS,3,Ayam Geprek Sambal Matah (Normal) x1; Kopi Susu Gula Aren (Regular) x2,63000,0,6300,69300
+DMO20261129080600,2026-11-29 08:06:00,Nadia,Ya,QRIS,3,Matcha Latte (Regular) x3,66000,6600,5900,65300
+DMO20261129082502,2026-11-29 08:25:00,Aulia,Tidak,Kartu Debit,7,Nasi Goreng Spesial (Jumbo) x1; Es Lemon Tea (Regular) x2; Teh Tarik (Large) x3; Roti Bakar Coklat Keju (Normal) x1,122000,0,12200,134200
+DMO20261129084701,2026-11-29 08:47:00,Salsa,Ya,QRIS,6,Teh Tarik (Large) x1; Nasi Goreng Spesial (Jumbo) x3; Kentang Goreng (Normal) x2,146000,14600,13100,144500
+DMO20261129101303,2026-11-29 10:13:00,Farhan,Tidak,QRIS,3,Nasi Goreng Spesial (Jumbo) x1; Kentang Goreng (Normal) x2,63000,0,6300,69300
+DMO20261129112105,2026-11-29 11:21:00,Tiara,Tidak,Tunai,3,Es Lemon Tea (Large) x1; Roti Bakar Coklat Keju (Jumbo) x2,67000,0,6700,73700
+DMO20261129113904,2026-11-29 11:39:00,Dimas,Tidak,Tunai,2,Matcha Latte (Regular) x1; Es Lemon Tea (Large) x1,37000,0,3700,40700
+DMO20261129125406,2026-11-29 12:54:00,Tiara,Tidak,QRIS,6,Roti Bakar Coklat Keju (Normal) x2; Ayam Geprek Sambal Matah (Jumbo) x2; Americano (Large) x1; Es Lemon Tea (Large) x1,141000,0,14100,155100
+DMO20261129130507,2026-11-29 13:05:00,Nadia,Ya,QRIS,6,Nasi Goreng Spesial (Normal) x2; Mie Ayam Bakso (Normal) x1; Americano (Large) x3,132000,13200,11900,130700
+DMO20261129141609,2026-11-29 14:16:00,Tiara,Ya,Tunai,2,Mie Ayam Bakso (Jumbo) x2,60000,6000,5400,59400
+DMO20261129142608,2026-11-29 14:26:00,Raka,Tidak,Tunai,2,Ayam Geprek Sambal Matah (Normal) x1; Teh Tarik (Large) x1,44000,0,4400,48400
+DMO20261129153111,2026-11-29 15:31:00,Citra,Tidak,QRIS,1,Kopi Susu Gula Aren (Regular) x1,18000,0,1800,19800
+DMO20261129153210,2026-11-29 15:32:00,Fajar,Tidak,QRIS,2,Kentang Goreng (Normal) x2,30000,0,3000,33000
+DMO20261129161613,2026-11-29 16:16:00,Bima,Tidak,QRIS,1,Ayam Geprek Sambal Matah (Normal) x1,27000,0,2700,29700
+DMO20261129163312,2026-11-29 16:33:00,Tiara,Tidak,Tunai,2,Es Lemon Tea (Regular) x2,20000,0,2000,22000
+DMO20261129200414,2026-11-29 20:04:00,Adit,Ya,Tunai,4,Kopi Susu Gula Aren (Regular) x2; Kentang Goreng (Jumbo) x2,82000,8200,7400,81200
+DMO20261130084900,2026-11-30 08:49:00,Yoga,Ya,Tunai,2,Mie Ayam Bakso (Normal) x2,44000,4400,4000,43600
+DMO20261130091601,2026-11-30 09:16:00,Raka,Ya,Kartu Debit,6,Es Lemon Tea (Large) x3; Mie Ayam Bakso (Normal) x2; Nasi Goreng Spesial (Jumbo) x1,122000,12200,11000,120800
+DMO20261130133502,2026-11-30 13:35:00,Raka,Tidak,QRIS,3,Americano (Large) x2; Matcha Latte (Large) x1,67000,0,6700,73700
+DMO20261130140903,2026-11-30 14:09:00,Yoga,Tidak,Tunai,4,Matcha Latte (Regular) x1; Es Lemon Tea (Regular) x3,52000,0,5200,57200
+DMO20261130141504,2026-11-30 14:15:00,Raka,Tidak,QRIS,3,Roti Bakar Coklat Keju (Jumbo) x3,78000,0,7800,85800
+DMO20261130153305,2026-11-30 15:33:00,Dimas,Tidak,QRIS,1,Teh Tarik (Large) x1,17000,0,1700,18700
+DMO20261130153806,2026-11-30 15:38:00,Salsa,Tidak,Tunai,8,Matcha Latte (Regular) x3; Roti Bakar Coklat Keju (Normal) x3; Es Lemon Tea (Large) x1; Mie Ayam Bakso (Jumbo) x1,165000,8200,15700,172500
+DMO20261130162207,2026-11-30 16:22:00,Gilang,Ya,Tunai,3,Roti Bakar Coklat Keju (Jumbo) x1; Mie Ayam Bakso (Jumbo) x2,86000,8600,7700,85100
+DMO20261130193008,2026-11-30 19:30:00,Yoga,Tidak,Kartu Debit,3,Mie Ayam Bakso (Jumbo) x3,90000,0,9000,99000
+DMO20261130213409,2026-11-30 21:34:00,Bima,Tidak,Tunai,2,Kentang Goreng (Jumbo) x2,46000,0,4600,50600
+DMO20261201080100,2026-12-01 08:01:00,Yoga,Ya,Tunai,4,Matcha Latte (Large) x1; Kopi Susu Gula Aren (Regular) x3,81000,8100,7300,80200
+DMO20261201123401,2026-12-01 12:34:00,Nabila,Tidak,Kartu Debit,6,Teh Tarik (Regular) x2; Americano (Regular) x2; Roti Bakar Coklat Keju (Jumbo) x1; Nasi Goreng Spesial (Jumbo) x1,113000,0,11300,124300
+DMO20261201130103,2026-12-01 13:01:00,Intan,Tidak,QRIS,5,Teh Tarik (Regular) x2; Roti Bakar Coklat Keju (Normal) x3,78000,0,7800,85800
+DMO20261201135802,2026-12-01 13:58:00,Yoga,Tidak,QRIS,5,Americano (Regular) x1; Ayam Geprek Sambal Matah (Normal) x3; Matcha Latte (Large) x1,123000,0,12300,135300
+DMO20261201142804,2026-12-01 14:28:00,Nadia,Tidak,Tunai,3,Mie Ayam Bakso (Jumbo) x1; Kentang Goreng (Normal) x1; Matcha Latte (Regular) x1,67000,0,6700,73700
+DMO20261201152905,2026-12-01 15:29:00,Tiara,Tidak,QRIS,6,Kentang Goreng (Jumbo) x1; Mie Ayam Bakso (Jumbo) x2; Teh Tarik (Large) x2; Americano (Large) x1,137000,0,13700,150700
+DMO20261201170006,2026-12-01 17:00:00,Fajar,Tidak,Kartu Debit,5,Americano (Regular) x1; Ayam Geprek Sambal Matah (Normal) x2; Roti Bakar Coklat Keju (Normal) x2,105000,0,10500,115500
+DMO20261201173807,2026-12-01 17:38:00,Adit,Tidak,QRIS,2,Kentang Goreng (Normal) x2,30000,0,3000,33000
+DMO20261201203008,2026-12-01 20:30:00,Farhan,Ya,QRIS,7,Americano (Regular) x2; Matcha Latte (Large) x1; Es Lemon Tea (Regular) x1; Roti Bakar Coklat Keju (Jumbo) x3,145000,14500,13000,143500
+DMO20261202073400,2026-12-02 07:34:00,Dimas,Ya,QRIS,5,Ayam Geprek Sambal Matah (Jumbo) x1; Americano (Large) x1; Matcha Latte (Regular) x3,121000,12100,10900,119800
+DMO20261202085901,2026-12-02 08:59:00,Dimas,Ya,Kartu Debit,5,Roti Bakar Coklat Keju (Jumbo) x3; Mie Ayam Bakso (Normal) x2,122000,12200,11000,120800
+DMO20261202092802,2026-12-02 09:28:00,Bima,Tidak,QRIS,1,Kentang Goreng (Jumbo) x1,23000,0,2300,25300
+DMO20261202104403,2026-12-02 10:44:00,Putri,Tidak,QRIS,4,Nasi Goreng Spesial (Normal) x1; Americano (Regular) x2; Kopi Susu Gula Aren (Regular) x1,73000,0,7300,80300
+DMO20261202130204,2026-12-02 13:02:00,Putri,Tidak,Kartu Debit,7,Nasi Goreng Spesial (Jumbo) x2; Kopi Susu Gula Aren (Regular) x2; Americano (Large) x3,162000,8100,15400,169300
+DMO20261202130505,2026-12-02 13:05:00,Nadia,Tidak,Kartu Debit,11,Ayam Geprek Sambal Matah (Jumbo) x3; Kopi Susu Gula Aren (Regular) x3; Roti Bakar Coklat Keju (Normal) x2; Mie Ayam Bakso (Jumbo) x3,285000,14200,27100,297900
+DMO20261202151306,2026-12-02 15:13:00,Bima,Ya,Tunai,1,Kopi Susu Gula Aren (Regular) x1,18000,1800,1600,17800
+DMO20261202171807,2026-12-02 17:18:00,Putri,Tidak,QRIS,2,Kentang Goreng (Jumbo) x2,46000,0,4600,50600
+DMO20261202174808,2026-12-02 17:48:00,Bima,Tidak,Tunai,3,Teh Tarik (Large) x1; Kopi Susu Gula Aren (Regular) x2,53000,0,5300,58300
+DMO20261203072500,2026-12-03 07:25:00,Raka,Tidak,QRIS,5,Nasi Goreng Spesial (Jumbo) x2; Roti Bakar Coklat Keju (Jumbo) x3,144000,0,14400,158400
+DMO20261203085601,2026-12-03 08:56:00,Fajar,Tidak,Kartu Debit,4,Mie Ayam Bakso (Jumbo) x2; Kopi Susu Gula Aren (Large) x1; Roti Bakar Coklat Keju (Normal) x1,101000,0,10100,111100
+DMO20261203090603,2026-12-03 09:06:00,Aulia,Ya,QRIS,2,Americano (Large) x2,40000,4000,3600,39600
+DMO20261203091704,2026-12-03 09:17:00,Bima,Ya,Tunai,3,Kentang Goreng (Normal) x3,45000,4500,4000,44500
+DMO20261203092602,2026-12-03 09:26:00,Yoga,Tidak,Tunai,5,Roti Bakar Coklat Keju (Jumbo) x3; Kopi Susu Gula Aren (Regular) x2,114000,0,11400,125400
+DMO20261203111505,2026-12-03 11:15:00,Rizky,Ya,Kartu Debit,3,Mie Ayam Bakso (Jumbo) x1; Ayam Geprek Sambal Matah (Jumbo) x2,100000,10000,9000,99000
+DMO20261203113606,2026-12-03 11:36:00,Gilang,Ya,QRIS,2,Kentang Goreng (Jumbo) x2,46000,4600,4100,45500
+DMO20261203124108,2026-12-03 12:41:00,Nabila,Tidak,QRIS,6,Americano (Large) x1; Kopi Susu Gula Aren (Regular) x2; Nasi Goreng Spesial (Jumbo) x1; Ayam Geprek Sambal Matah (Normal) x2,143000,0,14300,157300
+DMO20261203124209,2026-12-03 12:42:00,Putri,Tidak,QRIS,5,Americano (Regular) x1; Kentang Goreng (Jumbo) x1; Teh Tarik (Regular) x2; Ayam Geprek Sambal Matah (Jumbo) x1,97000,0,9700,106700
+DMO20261203124607,2026-12-03 12:46:00,Fajar,Tidak,QRIS,1,Americano (Regular) x1,15000,0,1500,16500
+DMO20261203140310,2026-12-03 14:03:00,Salsa,Ya,Kartu Debit,7,Ayam Geprek Sambal Matah (Jumbo) x3; Americano (Large) x2; Roti Bakar Coklat Keju (Jumbo) x2,197000,29600,16700,184100
+DMO20261203182611,2026-12-03 18:26:00,Yoga,Tidak,QRIS,5,Ayam Geprek Sambal Matah (Jumbo) x2; Mie Ayam Bakso (Jumbo) x1; Teh Tarik (Regular) x2,124000,0,12400,136400
+DMO20261203191912,2026-12-03 19:19:00,Laras,Tidak,QRIS,2,Matcha Latte (Regular) x1; Nasi Goreng Spesial (Normal) x1,47000,0,4700,51700
+DMO20261204080100,2026-12-04 08:01:00,Nadia,Ya,QRIS,5,Teh Tarik (Large) x2; Kopi Susu Gula Aren (Large) x2; Kentang Goreng (Normal) x1,95000,9500,8600,94100
+DMO20261204082401,2026-12-04 08:24:00,Nadia,Tidak,Tunai,9,Nasi Goreng Spesial (Normal) x3; Kopi Susu Gula Aren (Large) x1; Ayam Geprek Sambal Matah (Jumbo) x3; Kentang Goreng (Normal) x2,233000,11600,22100,243500
+DMO20261204092503,2026-12-04 09:25:00,Rizky,Ya,Tunai,3,Teh Tarik (Large) x1; Mie Ayam Bakso (Jumbo) x2,77000,7700,6900,76200
+DMO20261204094502,2026-12-04 09:45:00,Intan,Tidak,Tunai,8,Americano (Large) x3; Teh Tarik (Large) x3; Mie Ayam Bakso (Normal) x2,155000,7800,14700,161900
+DMO20261204104204,2026-12-04 10:42:00,Laras,Tidak,QRIS,2,Kopi Susu Gula Aren (Large) x2,46000,0,4600,50600
+DMO20261204120105,2026-12-04 12:01:00,Tiara,Tidak,QRIS,4,Es Lemon Tea (Regular) x2; Teh Tarik (Large) x2,54000,0,5400,59400
+DMO20261204124106,2026-12-04 12:41:00,Adit,Ya,Tunai,4,Roti Bakar Coklat Keju (Jumbo) x1; Americano (Regular) x2; Teh Tarik (Large) x1,73000,7300,6600,72300
+DMO20261204151307,2026-12-04 15:13:00,Laras,Tidak,Tunai,4,Roti Bakar Coklat Keju (Normal) x2; Nasi Goreng Spesial (Normal) x2,86000,0,8600,94600
+DMO20261204154008,2026-12-04 15:40:00,Rizky,Tidak,Kartu Debit,3,Mie Ayam Bakso (Normal) x1; Roti Bakar Coklat Keju (Normal) x2,58000,0,5800,63800
+DMO20261204160009,2026-12-04 16:00:00,Intan,Tidak,QRIS,3,Matcha Latte (Regular) x3,66000,0,6600,72600
+DMO20261204171710,2026-12-04 17:17:00,Laras,Ya,Tunai,1,Ayam Geprek Sambal Matah (Normal) x1,27000,2700,2400,26700
+DMO20261204185911,2026-12-04 18:59:00,Aulia,Tidak,QRIS,4,Kentang Goreng (Normal) x2; Mie Ayam Bakso (Jumbo) x2,90000,0,9000,99000
+DMO20261204194612,2026-12-04 19:46:00,Bima,Tidak,QRIS,5,Nasi Goreng Spesial (Jumbo) x3; Kentang Goreng (Normal) x2,129000,0,12900,141900
+DMO20261204195013,2026-12-04 19:50:00,Nabila,Tidak,QRIS,1,Mie Ayam Bakso (Normal) x1,22000,0,2200,24200
+DMO20261205071000,2026-12-05 07:10:00,Gilang,Ya,QRIS,1,Mie Ayam Bakso (Normal) x1,22000,2200,2000,21800
+DMO20261205081901,2026-12-05 08:19:00,Adit,Ya,Tunai,5,Americano (Regular) x1; Matcha Latte (Regular) x2; Ayam Geprek Sambal Matah (Normal) x1; Nasi Goreng Spesial (Normal) x1,111000,11100,10000,109900
+DMO20261205123203,2026-12-05 12:32:00,Nadia,Tidak,QRIS,1,Roti Bakar Coklat Keju (Jumbo) x1,26000,0,2600,28600
+DMO20261205124902,2026-12-05 12:49:00,Fajar,Tidak,QRIS,6,Ayam Geprek Sambal Matah (Normal) x3; Matcha Latte (Regular) x3,147000,0,14700,161700
+DMO20261205131504,2026-12-05 13:15:00,Citra,Tidak,QRIS,1,Ayam Geprek Sambal Matah (Jumbo) x1,35000,0,3500,38500
+DMO20261205133805,2026-12-05 13:38:00,Raka,Ya,QRIS,2,Es Lemon Tea (Large) x2,30000,3000,2700,29700
+DMO20261205143206,2026-12-05 14:32:00,Laras,Tidak,QRIS,11,Teh Tarik (Large) x3; Kentang Goreng (Jumbo) x3; Matcha Latte (Large) x2; Roti Bakar Coklat Keju (Normal) x3,228000,11400,21700,238300
+DMO20261205161907,2026-12-05 16:19:00,Nadia,Tidak,Tunai,3,Es Lemon Tea (Large) x2; Matcha Latte (Regular) x1,52000,0,5200,57200
+DMO20261205185008,2026-12-05 18:50:00,Laras,Ya,QRIS,1,Ayam Geprek Sambal Matah (Normal) x1,27000,2700,2400,26700
+DMO20261205191709,2026-12-05 19:17:00,Rizky,Tidak,Kartu Debit,4,Teh Tarik (Large) x1; Mie Ayam Bakso (Jumbo) x1; Americano (Regular) x2,77000,0,7700,84700
+DMO20261205210610,2026-12-05 21:06:00,Adit,Tidak,Kartu Debit,7,Matcha Latte (Regular) x3; Teh Tarik (Large) x1; Nasi Goreng Spesial (Normal) x2; Americano (Large) x1,153000,7600,14500,159900
+DMO20261206071900,2026-12-06 07:19:00,Nabila,Tidak,QRIS,2,Roti Bakar Coklat Keju (Jumbo) x1; Teh Tarik (Regular) x1,38000,0,3800,41800
+DMO20261206085701,2026-12-06 08:57:00,Raka,Tidak,QRIS,5,Ayam Geprek Sambal Matah (Normal) x1; Matcha Latte (Large) x1; Es Lemon Tea (Large) x3,99000,0,9900,108900
+DMO20261206091802,2026-12-06 09:18:00,Intan,Tidak,Kartu Debit,2,Mie Ayam Bakso (Jumbo) x1; Roti Bakar Coklat Keju (Normal) x1,48000,0,4800,52800
+DMO20261206100004,2026-12-06 10:00:00,Rizky,Tidak,QRIS,8,Ayam Geprek Sambal Matah (Normal) x1; Nasi Goreng Spesial (Jumbo) x3; Matcha Latte (Regular) x3; Kopi Susu Gula Aren (Large) x1,215000,10800,20400,224600
+DMO20261206103803,2026-12-06 10:38:00,Raka,Tidak,QRIS,7,Kentang Goreng (Normal) x2; Teh Tarik (Regular) x1; Kopi Susu Gula Aren (Large) x1; Americano (Large) x3,125000,0,12500,137500
+DMO20261206172705,2026-12-06 17:27:00,Putri,Tidak,Tunai,9,Ayam Geprek Sambal Matah (Normal) x3; Matcha Latte (Large) x3; Es Lemon Tea (Regular) x3,192000,9600,18200,200600
+DMO20261206180708,2026-12-06 18:07:00,Adit,Tidak,Tunai,4,Americano (Regular) x3; Kopi Susu Gula Aren (Large) x1,68000,0,6800,74800
+DMO20261206181706,2026-12-06 18:17:00,Nadia,Tidak,QRIS,2,Kopi Susu Gula Aren (Regular) x1; Mie Ayam Bakso (Jumbo) x1,48000,0,4800,52800
+DMO20261206182607,2026-12-06 18:26:00,Bima,Tidak,QRIS,1,Kentang Goreng (Normal) x1,15000,0,1500,16500
+DMO20261206191810,2026-12-06 19:18:00,Dimas,Tidak,QRIS,6,Matcha Latte (Large) x1; Roti Bakar Coklat Keju (Jumbo) x3; Ayam Geprek Sambal Matah (Jumbo) x2,175000,8800,16600,182800
+DMO20261206193609,2026-12-06 19:36:00,Tiara,Tidak,QRIS,2,Kopi Susu Gula Aren (Regular) x1; Teh Tarik (Large) x1,35000,0,3500,38500
+DMO20261207082801,2026-12-07 08:28:00,Nadia,Tidak,Kartu Debit,2,Roti Bakar Coklat Keju (Jumbo) x2,52000,0,5200,57200
+DMO20261207085400,2026-12-07 08:54:00,Fajar,Tidak,QRIS,4,Teh Tarik (Large) x3; Ayam Geprek Sambal Matah (Jumbo) x1,86000,0,8600,94600
+DMO20261207092102,2026-12-07 09:21:00,Rizky,Tidak,Kartu Debit,3,Es Lemon Tea (Large) x2; Mie Ayam Bakso (Jumbo) x1,60000,0,6000,66000
+DMO20261207100003,2026-12-07 10:00:00,Bima,Ya,QRIS,4,Es Lemon Tea (Regular) x3; Kentang Goreng (Jumbo) x1,53000,5300,4800,52500
+DMO20261207130704,2026-12-07 13:07:00,Nabila,Ya,Kartu Debit,5,Mie Ayam Bakso (Jumbo) x1; Roti Bakar Coklat Keju (Jumbo) x2; Ayam Geprek Sambal Matah (Normal) x1; Kentang Goreng (Jumbo) x1,132000,13200,11900,130700
+DMO20261207151507,2026-12-07 15:15:00,Adit,Ya,QRIS,6,Mie Ayam Bakso (Normal) x2; Matcha Latte (Large) x1; Roti Bakar Coklat Keju (Jumbo) x1; Nasi Goreng Spesial (Normal) x2,147000,14700,13200,145500
+DMO20261207151605,2026-12-07 15:16:00,Yoga,Tidak,Tunai,3,Roti Bakar Coklat Keju (Jumbo) x2; Mie Ayam Bakso (Normal) x1,74000,0,7400,81400
+DMO20261207153906,2026-12-07 15:39:00,Raka,Tidak,Kartu Debit,9,Nasi Goreng Spesial (Jumbo) x3; Es Lemon Tea (Large) x3; Roti Bakar Coklat Keju (Jumbo) x2; Matcha Latte (Regular) x1,218000,10900,20700,227800
+DMO20261207165308,2026-12-07 16:53:00,Tiara,Tidak,QRIS,1,Es Lemon Tea (Regular) x1,10000,0,1000,11000
+DMO20261207170109,2026-12-07 17:01:00,Intan,Ya,Kartu Debit,1,Roti Bakar Coklat Keju (Jumbo) x1,26000,2600,2300,25700
+DMO20261207174510,2026-12-07 17:45:00,Dimas,Tidak,QRIS,9,Kopi Susu Gula Aren (Regular) x2; Matcha Latte (Regular) x3; Americano (Large) x1; Nasi Goreng Spesial (Jumbo) x3,221000,11000,21000,231000
+DMO20261207175711,2026-12-07 17:57:00,Citra,Ya,Tunai,2,Teh Tarik (Large) x2,34000,3400,3100,33700
+DMO20261207180712,2026-12-07 18:07:00,Tiara,Ya,Tunai,9,Es Lemon Tea (Regular) x1; Matcha Latte (Regular) x3; Mie Ayam Bakso (Normal) x2; Americano (Large) x3,180000,27000,15300,168300
+DMO20261208080801,2026-12-08 08:08:00,Nadia,Ya,Kartu Debit,6,Mie Ayam Bakso (Jumbo) x2; Nasi Goreng Spesial (Jumbo) x3; Kopi Susu Gula Aren (Large) x1,182000,27300,15500,170200
+DMO20261208082000,2026-12-08 08:20:00,Laras,Ya,QRIS,1,Roti Bakar Coklat Keju (Normal) x1,18000,1800,1600,17800
+DMO20261208082002,2026-12-08 08:20:00,Gilang,Ya,Kartu Debit,6,Nasi Goreng Spesial (Normal) x2; Kopi Susu Gula Aren (Regular) x1; Kentang Goreng (Normal) x3,113000,11300,10200,111900
+DMO20261208110903,2026-12-08 11:09:00,Farhan,Ya,Kartu Debit,3,Roti Bakar Coklat Keju (Normal) x2; Matcha Latte (Regular) x1,58000,5800,5200,57400
+DMO20261208122405,2026-12-08 12:24:00,Salsa,Tidak,Tunai,5,Es Lemon Tea (Regular) x1; Kopi Susu Gula Aren (Large) x2; Americano (Large) x2,96000,0,9600,105600
+DMO20261208123206,2026-12-08 12:32:00,Tiara,Tidak,Tunai,7,Ayam Geprek Sambal Matah (Jumbo) x3; Roti Bakar Coklat Keju (Jumbo) x1; Teh Tarik (Large) x2; Nasi Goreng Spesial (Jumbo) x1,198000,9900,18800,206900
+DMO20261208123304,2026-12-08 12:33:00,Farhan,Ya,Kartu Debit,2,Kentang Goreng (Jumbo) x2,46000,4600,4100,45500
+DMO20261208130607,2026-12-08 13:06:00,Fajar,Tidak,QRIS,1,Roti Bakar Coklat Keju (Jumbo) x1,26000,0,2600,28600
+DMO20261208144508,2026-12-08 14:45:00,Yoga,Tidak,Tunai,7,Ayam Geprek Sambal Matah (Jumbo) x2; Es Lemon Tea (Large) x2; Kentang Goreng (Jumbo) x2; Kopi Susu Gula Aren (Large) x1,169000,8400,16100,176700
+DMO20261208155509,2026-12-08 15:55:00,Rizky,Ya,Kartu Debit,3,Matcha Latte (Regular) x2; Kentang Goreng (Normal) x1,59000,5900,5300,58400
+DMO20261208160910,2026-12-08 16:09:00,Nadia,Ya,Tunai,5,Kentang Goreng (Normal) x2; Matcha Latte (Regular) x2; Americano (Regular) x1,89000,8900,8000,88100
+DMO20261208174012,2026-12-08 17:40:00,Intan,Tidak,QRIS,7,Mie Ayam Bakso (Jumbo) x3; Teh Tarik (Regular) x2; Nasi Goreng Spesial (Jumbo) x2,180000,9000,17100,188100
+DMO20261208174811,2026-12-08 17:48:00,Rizky,Tidak,Tunai,5,Ayam Geprek Sambal Matah (Normal) x2; Teh Tarik (Large) x1; Kopi Susu Gula Aren (Regular) x1; Roti Bakar Coklat Keju (Normal) x1,107000,0,10700,117700
+DMO20261208181013,2026-12-08 18:10:00,Rizky,Tidak,Kartu Debit,3,Matcha Latte (Regular) x1; Kentang Goreng (Jumbo) x2,68000,0,6800,74800
+DMO20261208193714,2026-12-08 19:37:00,Intan,Tidak,Kartu Debit,2,Matcha Latte (Regular) x2,44000,0,4400,48400
+DMO20261209084300,2026-12-09 08:43:00,Farhan,Tidak,QRIS,1,Roti Bakar Coklat Keju (Normal) x1,18000,0,1800,19800
+DMO20261209092301,2026-12-09 09:23:00,Aulia,Ya,QRIS,4,Ayam Geprek Sambal Matah (Jumbo) x3; Mie Ayam Bakso (Normal) x1,127000,12700,11400,125700
+DMO20261209094502,2026-12-09 09:45:00,Farhan,Tidak,Tunai,3,Es Lemon Tea (Large) x3,45000,0,4500,49500
+DMO20261209120104,2026-12-09 12:01:00,Gilang,Tidak,QRIS,1,Es Lemon Tea (Large) x1,15000,0,1500,16500
+DMO20261209124103,2026-12-09 12:41:00,Dimas,Tidak,Tunai,6,Matcha Latte (Large) x2; Ayam Geprek Sambal Matah (Jumbo) x1; Americano (Large) x1; Roti Bakar Coklat Keju (Jumbo) x2,161000,8000,15300,168300
+DMO20261209163405,2026-12-09 16:34:00,Intan,Tidak,QRIS,1,Nasi Goreng Spesial (Jumbo) x1,33000,0,3300,36300
+DMO20261209172207,2026-12-09 17:22:00,Intan,Tidak,QRIS,6,Mie Ayam Bakso (Normal) x1; Nasi Goreng Spesial (Normal) x2; Teh Tarik (Large) x2; Kentang Goreng (Normal) x1,121000,0,12100,133100
+DMO20261209173906,2026-12-09 17:39:00,Citra,Tidak,QRIS,1,Nasi Goreng Spesial (Jumbo) x1,33000,0,3300,36300
+DMO20261209211508,2026-12-09 21:15:00,Gilang,Tidak,QRIS,1,Matcha Latte (Large) x1,27000,0,2700,29700
+DMO20261210083200,2026-12-10 08:32:00,Intan,Tidak,Tunai,2,Americano (Large) x1; Nasi Goreng Spesial (Normal) x1,45000,0,4500,49500
+DMO20261210093301,2026-12-10 09:33:00,Citra,Tidak,Tunai,5,Nasi Goreng Spesial (Jumbo) x2; Matcha Latte (Regular) x1; Es Lemon Tea (Large) x1; Teh Tarik (Large) x1,120000,0,12000,132000
+DMO20261210095302,2026-12-10 09:53:00,Fajar,Tidak,QRIS,1,Es Lemon Tea (Regular) x1,10000,0,1000,11000
+DMO20261210131003,2026-12-10 13:10:00,Salsa,Ya,Tunai,2,Teh Tarik (Regular) x1; Matcha Latte (Regular) x1,34000,3400,3100,33700
+DMO20261210134104,2026-12-10 13:41:00,Nabila,Ya,QRIS,2,Es Lemon Tea (Large) x2,30000,3000,2700,29700
+DMO20261210141806,2026-12-10 14:18:00,Adit,Ya,QRIS,1,Es Lemon Tea (Large) x1,15000,1500,1400,14900
+DMO20261210145905,2026-12-10 14:59:00,Putri,Tidak,Tunai,6,Roti Bakar Coklat Keju (Normal) x2; Matcha Latte (Large) x1; Teh Tarik (Regular) x2; Kopi Susu Gula Aren (Large) x1,110000,0,11000,121000
+DMO20261210153507,2026-12-10 15:35:00,Bima,Tidak,QRIS,6,Roti Bakar Coklat Keju (Normal) x1; Americano (Regular) x3; Nasi Goreng Spesial (Normal) x1; Teh Tarik (Regular) x1,100000,0,10000,110000
+DMO20261210175408,2026-12-10 17:54:00,Citra,Ya,Tunai,5,Es Lemon Tea (Regular) x1; Mie Ayam Bakso (Jumbo) x1; Kopi Susu Gula Aren (Regular) x2; Americano (Large) x1,96000,9600,8600,95000
+DMO20261210195709,2026-12-10 19:57:00,Gilang,Ya,Kartu Debit,3,Es Lemon Tea (Regular) x1; Kentang Goreng (Normal) x1; Americano (Large) x1,45000,4500,4000,44500
+DMO20261211080000,2026-12-11 08:00:00,Tiara,Ya,QRIS,4,Kentang Goreng (Jumbo) x2; Roti Bakar Coklat Keju (Jumbo) x2,98000,9800,8800,97000
+DMO20261211091201,2026-12-11 09:12:00,Dimas,Tidak,QRIS,1,Ayam Geprek Sambal Matah (Jumbo) x1,35000,0,3500,38500
+DMO20261211110602,2026-12-11 11:06:00,Bima,Ya,QRIS,1,Nasi Goreng Spesial (Normal) x1,25000,2500,2200,24700
+DMO20261211131205,2026-12-11 13:12:00,Citra,Tidak,Tunai,3,Americano (Regular) x1; Roti Bakar Coklat Keju (Normal) x2,51000,0,5100,56100
+DMO20261211132604,2026-12-11 13:26:00,Dimas,Tidak,QRIS,3,Nasi Goreng Spesial (Normal) x1; Es Lemon Tea (Regular) x1; Roti Bakar Coklat Keju (Normal) x1,53000,0,5300,58300
+DMO20261211134703,2026-12-11 13:47:00,Rizky,Tidak,QRIS,3,Ayam Geprek Sambal Matah (Normal) x3,81000,0,8100,89100
+DMO20261211150706,2026-12-11 15:07:00,Aulia,Ya,QRIS,2,Es Lemon Tea (Large) x2,30000,3000,2700,29700
+DMO20261211163207,2026-12-11 16:32:00,Citra,Tidak,QRIS,3,Teh Tarik (Regular) x1; Americano (Regular) x1; Matcha Latte (Large) x1,54000,0,5400,59400
+DMO20261211171709,2026-12-11 17:17:00,Putri,Tidak,QRIS,2,Kopi Susu Gula Aren (Large) x1; Es Lemon Tea (Regular) x1,33000,0,3300,36300
+DMO20261211173208,2026-12-11 17:32:00,Salsa,Tidak,Tunai,2,Americano (Large) x1; Mie Ayam Bakso (Normal) x1,42000,0,4200,46200
+DMO20261211181012,2026-12-11 18:10:00,Nadia,Ya,QRIS,2,Kentang Goreng (Normal) x1; Matcha Latte (Regular) x1,37000,3700,3300,36600
+DMO20261211181110,2026-12-11 18:11:00,Fajar,Ya,Kartu Debit,2,Kopi Susu Gula Aren (Large) x2,46000,4600,4100,45500
+DMO20261211185711,2026-12-11 18:57:00,Aulia,Ya,QRIS,5,Roti Bakar Coklat Keju (Normal) x2; Kopi Susu Gula Aren (Regular) x1; Ayam Geprek Sambal Matah (Normal) x1; Es Lemon Tea (Large) x1,96000,9600,8600,95000
+DMO20261211190113,2026-12-11 19:01:00,Farhan,Tidak,Tunai,3,Matcha Latte (Large) x1; Teh Tarik (Regular) x2,51000,0,5100,56100
+DMO20261211192414,2026-12-11 19:24:00,Gilang,Tidak,Kartu Debit,2,Roti Bakar Coklat Keju (Normal) x2,36000,0,3600,39600
+DMO20261211201015,2026-12-11 20:10:00,Gilang,Tidak,QRIS,8,Mie Ayam Bakso (Jumbo) x2; Ayam Geprek Sambal Matah (Jumbo) x1; Teh Tarik (Regular) x2; Kentang Goreng (Jumbo) x3,188000,9400,17900,196500
+DMO20261211204716,2026-12-11 20:47:00,Putri,Tidak,Tunai,2,Roti Bakar Coklat Keju (Jumbo) x1; Es Lemon Tea (Regular) x1,36000,0,3600,39600
+DMO20261212081501,2026-12-12 08:15:00,Farhan,Tidak,QRIS,2,Teh Tarik (Large) x2,34000,0,3400,37400
+DMO20261212085800,2026-12-12 08:58:00,Nadia,Tidak,Kartu Debit,6,Americano (Large) x3; Nasi Goreng Spesial (Jumbo) x1; Ayam Geprek Sambal Matah (Jumbo) x1; Kopi Susu Gula Aren (Regular) x1,146000,0,14600,160600
+DMO20261212104502,2026-12-12 10:45:00,Putri,Tidak,QRIS,4,Mie Ayam Bakso (Jumbo) x1; Kentang Goreng (Jumbo) x2; Teh Tarik (Regular) x1,88000,0,8800,96800
+DMO20261212121704,2026-12-12 12:17:00,Bima,Tidak,QRIS,9,Kopi Susu Gula Aren (Regular) x1; Ayam Geprek Sambal Matah (Normal) x2; Es Lemon Tea (Large) x3; Americano (Large) x3,177000,8800,16800,185000
+DMO20261212122805,2026-12-12 12:28:00,Laras,Tidak,Kartu Debit,4,Kopi Susu Gula Aren (Regular) x1; Ayam Geprek Sambal Matah (Jumbo) x3,123000,0,12300,135300
+DMO20261212123803,2026-12-12 12:38:00,Dimas,Ya,QRIS,6,Roti Bakar Coklat Keju (Normal) x3; Matcha Latte (Regular) x3,120000,12000,10800,118800
+DMO20261212134306,2026-12-12 13:43:00,Adit,Tidak,QRIS,1,Americano (Large) x1,20000,0,2000,22000
+DMO20261212152707,2026-12-12 15:27:00,Farhan,Tidak,QRIS,2,Ayam Geprek Sambal Matah (Jumbo) x1; Kopi Susu Gula Aren (Large) x1,58000,0,5800,63800
+DMO20261212162508,2026-12-12 16:25:00,Putri,Ya,QRIS,3,Nasi Goreng Spesial (Normal) x2; Americano (Large) x1,70000,7000,6300,69300
+DMO20261212171809,2026-12-12 17:18:00,Rizky,Tidak,QRIS,1,Americano (Large) x1,20000,0,2000,22000
+DMO20261212173210,2026-12-12 17:32:00,Adit,Tidak,Kartu Debit,3,Nasi Goreng Spesial (Normal) x2; Americano (Regular) x1,65000,0,6500,71500
+DMO20261212183612,2026-12-12 18:36:00,Adit,Ya,QRIS,5,Es Lemon Tea (Large) x2; Americano (Large) x1; Roti Bakar Coklat Keju (Normal) x1; Teh Tarik (Regular) x1,80000,8000,7200,79200
+DMO20261212184111,2026-12-12 18:41:00,Tiara,Tidak,Tunai,1,Teh Tarik (Large) x1,17000,0,1700,18700
+DMO20261212192215,2026-12-12 19:22:00,Putri,Ya,Kartu Debit,3,Americano (Large) x1; Mie Ayam Bakso (Normal) x1; Ayam Geprek Sambal Matah (Jumbo) x1,77000,7700,6900,76200
+DMO20261212192713,2026-12-12 19:27:00,Gilang,Tidak,Tunai,4,Nasi Goreng Spesial (Normal) x1; Matcha Latte (Large) x3,106000,0,10600,116600
+DMO20261212195514,2026-12-12 19:55:00,Fajar,Ya,QRIS,6,Kopi Susu Gula Aren (Regular) x1; Roti Bakar Coklat Keju (Jumbo) x3; Americano (Large) x2,136000,13600,12200,134600
+DMO20261212200516,2026-12-12 20:05:00,Citra,Tidak,QRIS,6,Americano (Large) x1; Roti Bakar Coklat Keju (Jumbo) x1; Nasi Goreng Spesial (Normal) x1; Ayam Geprek Sambal Matah (Normal) x3,152000,7600,14400,158800
+DMO20261212213917,2026-12-12 21:39:00,Bima,Tidak,Kartu Debit,6,Teh Tarik (Regular) x1; Matcha Latte (Large) x3; Es Lemon Tea (Regular) x1; Americano (Regular) x1,118000,0,11800,129800
+DMO20261213073300,2026-12-13 07:33:00,Aulia,Ya,QRIS,1,Mie Ayam Bakso (Jumbo) x1,30000,3000,2700,29700
+DMO20261213091802,2026-12-13 09:18:00,Gilang,Tidak,QRIS,1,Ayam Geprek Sambal Matah (Normal) x1,27000,0,2700,29700
+DMO20261213094401,2026-12-13 09:44:00,Rizky,Tidak,Tunai,10,Roti Bakar Coklat Keju (Jumbo) x2; Ayam Geprek Sambal Matah (Normal) x3; Kopi Susu Gula Aren (Regular) x3; Kentang Goreng (Jumbo) x2,233000,11600,22100,243500
+DMO20261213123904,2026-12-13 12:39:00,Aulia,Tidak,Kartu Debit,4,Kentang Goreng (Jumbo) x1; Americano (Large) x2; Ayam Geprek Sambal Matah (Normal) x1,90000,0,9000,99000
+DMO20261213125003,2026-12-13 12:50:00,Fajar,Tidak,Kartu Debit,2,Roti Bakar Coklat Keju (Jumbo) x2,52000,0,5200,57200
+DMO20261213132105,2026-12-13 13:21:00,Yoga,Ya,Tunai,6,Nasi Goreng Spesial (Jumbo) x3; Mie Ayam Bakso (Normal) x3,165000,24800,14000,154200
+DMO20261213133506,2026-12-13 13:35:00,Tiara,Tidak,Kartu Debit,3,Nasi Goreng Spesial (Normal) x1; Teh Tarik (Large) x2,59000,0,5900,64900
+DMO20261213152607,2026-12-13 15:26:00,Intan,Tidak,Kartu Debit,4,Es Lemon Tea (Large) x1; Roti Bakar Coklat Keju (Jumbo) x2; Americano (Regular) x1,82000,0,8200,90200
+DMO20261213164308,2026-12-13 16:43:00,Tiara,Tidak,QRIS,4,Kentang Goreng (Jumbo) x3; Es Lemon Tea (Regular) x1,79000,0,7900,86900
+DMO20261213175209,2026-12-13 17:52:00,Aulia,Ya,Tunai,9,Mie Ayam Bakso (Normal) x2; Roti Bakar Coklat Keju (Normal) x3; Americano (Regular) x1; Matcha Latte (Large) x3,194000,29100,16500,181400
+DMO20261213192310,2026-12-13 19:23:00,Bima,Tidak,QRIS,1,Ayam Geprek Sambal Matah (Jumbo) x1,35000,0,3500,38500
+DMO20261213205111,2026-12-13 20:51:00,Tiara,Tidak,Kartu Debit,1,Ayam Geprek Sambal Matah (Normal) x1,27000,0,2700,29700
+DMO20261214084201,2026-12-14 08:42:00,Intan,Ya,Kartu Debit,4,Matcha Latte (Large) x2; Mie Ayam Bakso (Normal) x2,98000,9800,8800,97000
+DMO20261214085600,2026-12-14 08:56:00,Laras,Ya,Kartu Debit,3,Americano (Large) x1; Kopi Susu Gula Aren (Regular) x1; Nasi Goreng Spesial (Normal) x1,63000,6300,5700,62400
+DMO20261214095602,2026-12-14 09:56:00,Laras,Tidak,QRIS,6,Ayam Geprek Sambal Matah (Normal) x2; Teh Tarik (Large) x1; Mie Ayam Bakso (Normal) x2; Americano (Regular) x1,130000,0,13000,143000

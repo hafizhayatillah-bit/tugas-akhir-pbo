@@ -13,18 +13,19 @@ Kumpulan fungsi bantu dan fungsi Input/Output file.
 """
 
 import csv
-from datetime import datetime
+import json
+from datetime import datetime, timedelta
 from pathlib import Path
 
 from kasir.config import (
-    ALAMAT_TOKO,
+    waktu_sekarang,
     FILE_MENU,
+    FILE_PENGATURAN,
     FILE_TRANSAKSI,
-    NAMA_TOKO,
-    PAJAK_RESTORAN,
     PECAHAN_UANG,
+    STOK_MENIPIS,
 )
-from kasir.models import Makanan, Menu, Minuman, Pesanan
+from kasir.models import Makanan, Menu, Minuman, Pengaturan, Pesanan
 
 
 # ===========================================================================
@@ -115,13 +116,18 @@ def buat_object_menu(baris: dict) -> Menu:
     harga = int(baris["harga"])            # konversi tipe str -> int
     stok = int(baris["stok"])
     atribut = baris.get("atribut", "")
+    tambahan = {
+        # kolom baru bersifat opsional agar file CSV lama tetap terbaca
+        "stok_minimum": int(baris.get("stok_minimum") or STOK_MENIPIS),
+        "aktif": (baris.get("aktif") or "ya") == "ya",
+    }
 
     if baris["kategori"] == "Makanan":
-        return Makanan(kode, nama, harga, stok, pedas=(atribut == "pedas"))
+        return Makanan(kode, nama, harga, stok, pedas=(atribut == "pedas"), **tambahan)
     elif baris["kategori"] == "Minuman":
-        return Minuman(kode, nama, harga, stok, dingin=(atribut == "dingin"))
+        return Minuman(kode, nama, harga, stok, dingin=(atribut == "dingin"), **tambahan)
     else:
-        return Menu(kode, nama, harga, stok)
+        return Menu(kode, nama, harga, stok, **tambahan)
 
 
 def baca_menu(path: Path = FILE_MENU) -> list:
@@ -138,7 +144,8 @@ def baca_menu(path: Path = FILE_MENU) -> list:
 # ===========================================================================
 def simpan_menu(daftar_menu: list, path: Path = FILE_MENU) -> None:
     """Menimpa (mode 'w') file menu dengan data terbaru."""
-    kolom = ["kode", "kategori", "nama", "harga", "stok", "atribut"]
+    kolom = ["kode", "kategori", "nama", "harga", "stok", "atribut",
+             "stok_minimum", "aktif"]
     with open(path, mode="w", encoding="utf-8", newline="") as f:
         penulis = csv.DictWriter(f, fieldnames=kolom)
         penulis.writeheader()
@@ -151,32 +158,45 @@ KOLOM_TRANSAKSI = ["kode", "waktu", "pelanggan", "member", "metode",
                    "total"]
 
 
+def ke_baris_transaksi(pesanan: Pesanan, metode: str, kode: str) -> dict:
+    """Mengubah object Pesanan menjadi satu baris (dict) siap ditulis ke CSV."""
+    ringkasan_item = "; ".join(
+        f"{i.menu.nama} ({i.opsi}) x{i.jumlah}" for i in pesanan.items
+    )
+    return {
+        "kode": kode,
+        "waktu": pesanan.waktu.strftime("%Y-%m-%d %H:%M:%S"),
+        "pelanggan": pesanan.nama_pelanggan,
+        "member": "Ya" if pesanan.member else "Tidak",
+        "metode": metode,
+        "jumlah_barang": pesanan.jumlah_barang(),
+        "item": ringkasan_item,
+        "subtotal": pesanan.subtotal(),
+        "diskon": pesanan.nilai_diskon(),
+        "pajak": pesanan.nilai_pajak(),
+        "total": pesanan.total(),
+    }
+
+
 def simpan_transaksi(pesanan: Pesanan, metode: str,
                      path: Path = FILE_TRANSAKSI) -> str:
     """Menambahkan (mode 'a' / append) satu baris transaksi ke CSV."""
     file_baru = not path.exists()
     kode = buat_kode_transaksi(pesanan.waktu)
-    ringkasan_item = "; ".join(
-        f"{i.menu.nama} ({i.opsi}) x{i.jumlah}" for i in pesanan.items
-    )
     with open(path, mode="a", encoding="utf-8", newline="") as f:
         penulis = csv.DictWriter(f, fieldnames=KOLOM_TRANSAKSI)
         if file_baru:
             penulis.writeheader()
-        penulis.writerow({
-            "kode": kode,
-            "waktu": pesanan.waktu.strftime("%Y-%m-%d %H:%M:%S"),
-            "pelanggan": pesanan.nama_pelanggan,
-            "member": "Ya" if pesanan.member else "Tidak",
-            "metode": metode,
-            "jumlah_barang": pesanan.jumlah_barang(),
-            "item": ringkasan_item,
-            "subtotal": pesanan.subtotal(),
-            "diskon": pesanan.nilai_diskon(),
-            "pajak": pesanan.nilai_pajak(),
-            "total": pesanan.total(),
-        })
+        penulis.writerow(ke_baris_transaksi(pesanan, metode, kode))
     return kode
+
+
+def tulis_semua_transaksi(baris: list, path: Path = FILE_TRANSAKSI) -> None:
+    """Menimpa (mode 'w') file transaksi dengan list baris yang diberikan."""
+    with open(path, mode="w", encoding="utf-8", newline="") as f:
+        penulis = csv.DictWriter(f, fieldnames=KOLOM_TRANSAKSI)
+        penulis.writeheader()
+        penulis.writerows(baris)
 
 
 def baca_transaksi(path: Path = FILE_TRANSAKSI) -> list:
@@ -215,10 +235,11 @@ def hitung_statistik(transaksi: list) -> dict:
 def buat_struk(pesanan: Pesanan, kode: str, metode: str, dibayar: int) -> str:
     """Menyusun struk belanja berbentuk teks (untuk diunduh sebagai .txt)."""
     lebar = 42
+    atur = pesanan.atur
     garis = "-" * lebar                               # operator * pada string
     baris: list = [
-        NAMA_TOKO.upper().center(lebar),
-        ALAMAT_TOKO[:lebar].center(lebar),
+        atur.nama_toko.upper()[:lebar].center(lebar),
+        atur.alamat[:lebar].center(lebar),
         garis,
         f"No   : {kode}",
         f"Waktu: {pesanan.waktu:%d-%m-%Y %H:%M}",
@@ -238,10 +259,80 @@ def buat_struk(pesanan: Pesanan, kode: str, metode: str, dibayar: int) -> str:
     baris.append(baris_kanan("Subtotal", pesanan.subtotal()))
     if pesanan.nilai_diskon() > 0:
         baris.append(baris_kanan("Diskon", -pesanan.nilai_diskon()))
-    baris.append(baris_kanan(f"PB1 {PAJAK_RESTORAN:.0%}", pesanan.nilai_pajak()))
+    baris.append(baris_kanan(f"PB1 {atur.pajak:.0%}", pesanan.nilai_pajak()))
     baris.append(baris_kanan("TOTAL", pesanan.total()))
     baris.append(baris_kanan(f"Bayar ({metode})", dibayar))
     if metode == "Tunai":
         baris.append(baris_kanan("Kembali", dibayar - pesanan.total()))
     baris += [garis, "Terima kasih, sampai jumpa lagi!".center(lebar)]
     return "\n".join(baris)
+
+
+# ===========================================================================
+# [Sesi 13] Pengaturan toko: disimpan sebagai file JSON
+# ===========================================================================
+def baca_pengaturan(path: Path = FILE_PENGATURAN) -> Pengaturan:
+    if not path.exists():
+        return Pengaturan()                          # belum pernah diubah: pakai default
+    with open(path, mode="r", encoding="utf-8") as f:
+        return Pengaturan.from_dict(json.load(f))
+
+
+def simpan_pengaturan(atur: Pengaturan, path: Path = FILE_PENGATURAN) -> None:
+    with open(path, mode="w", encoding="utf-8") as f:
+        json.dump(atur.to_dict(), f, indent=2, ensure_ascii=False)
+
+
+def hapus_riwayat(path: Path = FILE_TRANSAKSI) -> None:
+    if path.exists():
+        path.unlink()
+
+
+# ===========================================================================
+# Agregasi untuk grafik (looping + dict)
+# ===========================================================================
+def _parse_waktu(teks: str) -> datetime:
+    return datetime.strptime(teks, "%Y-%m-%d %H:%M:%S")
+
+
+def pendapatan_harian(transaksi: list, hari: int = 30,
+                      sampai: datetime | None = None) -> list:
+    """List {tanggal, pendapatan, transaksi} untuk N hari terakhir (hari kosong = 0)."""
+    akhir = (sampai or waktu_sekarang()).date()
+    awal = akhir - timedelta(days=hari - 1)
+    rekap: dict = {}
+    for i in range(hari):                            # isi semua tanggal dengan 0
+        rekap[awal + timedelta(days=i)] = [0, 0]
+    for trx in transaksi:
+        tgl = _parse_waktu(trx["waktu"]).date()
+        if tgl in rekap:                             # operator keanggotaan
+            rekap[tgl][0] += int(trx["total"])
+            rekap[tgl][1] += 1
+    return [{"tanggal": t.isoformat(), "pendapatan": v[0], "transaksi": v[1]}
+            for t, v in rekap.items()]
+
+
+def transaksi_per_jam(transaksi: list, jam_buka: int = 7, jam_tutup: int = 22) -> list:
+    hitung = {j: 0 for j in range(jam_buka, jam_tutup + 1)}
+    for trx in transaksi:
+        jam = _parse_waktu(trx["waktu"]).hour
+        if jam in hitung:
+            hitung[jam] += 1
+    return [{"jam": f"{j:02d}.00", "transaksi": n} for j, n in hitung.items()]
+
+
+def ringkas_metode(transaksi: list) -> list:
+    hitung: dict = {}
+    for trx in transaksi:
+        hitung[trx["metode"]] = hitung.get(trx["metode"], 0) + 1
+    total = sum(hitung.values()) or 1
+    hasil = [{"metode": m, "transaksi": n, "persen": n / total} for m, n in hitung.items()]
+    return sorted(hasil, key=lambda x: x["transaksi"], reverse=True)
+
+
+def bandingkan_periode(harian: list, panjang: int = 7) -> tuple:
+    """Total pendapatan N hari terakhir vs N hari sebelumnya, beserta % perubahan."""
+    sekarang = sum(h["pendapatan"] for h in harian[-panjang:])
+    sebelum = sum(h["pendapatan"] for h in harian[-2 * panjang:-panjang])
+    persen = (sekarang - sebelum) / sebelum if sebelum > 0 else 0.0
+    return sekarang, sebelum, persen

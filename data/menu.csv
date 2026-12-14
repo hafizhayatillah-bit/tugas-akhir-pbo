@@ -1,11 +1,11 @@
-kode,kategori,nama,harga,stok,atribut
-MKN01,Makanan,Nasi Goreng Spesial,25000,26,pedas
-MKN02,Makanan,Mie Ayam Bakso,22000,23,tidak_pedas
-MKN03,Makanan,Roti Bakar Coklat Keju,18000,17,tidak_pedas
-MKN04,Makanan,Kentang Goreng,15000,38,tidak_pedas
-MKN05,Makanan,Ayam Geprek Sambal Matah,27000,6,pedas
-MNM01,Minuman,Kopi Susu Gula Aren,18000,41,dingin
-MNM02,Minuman,Americano,15000,48,panas
-MNM03,Minuman,Matcha Latte,22000,8,dingin
-MNM04,Minuman,Teh Tarik,12000,37,panas
-MNM05,Minuman,Es Lemon Tea,10000,57,dingin
+kode,kategori,nama,harga,stok,atribut,stok_minimum,aktif
+MKN01,Makanan,Nasi Goreng Spesial,25000,26,pedas,8,ya
+MKN02,Makanan,Mie Ayam Bakso,22000,23,tidak_pedas,8,ya
+MKN03,Makanan,Roti Bakar Coklat Keju,18000,17,tidak_pedas,6,ya
+MKN04,Makanan,Kentang Goreng,15000,38,tidak_pedas,10,ya
+MKN05,Makanan,Ayam Geprek Sambal Matah,27000,6,pedas,8,ya
+MNM01,Minuman,Kopi Susu Gula Aren,18000,41,dingin,15,ya
+MNM02,Minuman,Americano,15000,48,panas,10,ya
+MNM03,Minuman,Matcha Latte,22000,8,dingin,10,ya
+MNM04,Minuman,Teh Tarik,12000,37,panas,8,ya
+MNM05,Minuman,Es Lemon Tea,10000,57,dingin,10,ya

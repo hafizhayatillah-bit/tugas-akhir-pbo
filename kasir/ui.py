@@ -134,11 +134,17 @@ header[data-testid="stHeader"] {{ background: transparent; }}
   border:1px solid rgba(255,255,255,.35); }}
 .kk-card .art.mkn {{ background: linear-gradient(135deg, {WARNA['tan']}, {WARNA['bone']}); }}
 .kk-card .art.mnm {{ background: linear-gradient(135deg, {WARNA['moss']}, #B4B98F); }}
-.kk-card .code {{ font-size:.72rem; font-weight:700; letter-spacing:.14em; color:{WARNA['moss']}; }}
+.kk-card .code {{ white-space:nowrap; overflow:hidden; text-overflow:ellipsis; font-size:.72rem; font-weight:700; letter-spacing:.14em; color:{WARNA['moss']}; }}
 .kk-card .name {{ font-family:'DM Serif Display',serif; font-size:1.35rem; color:{WARNA['noir']}; line-height:1.15; margin:.2rem 0 .6rem; min-height:3.1rem; }}
-.kk-card .row {{ display:flex; justify-content:space-between; align-items:flex-end; }}
+.kk-card .name {{ display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden; height:3.1rem; min-height:0; }}
+.kk-card .tags {{ height:1.75rem; margin-bottom:.8rem; white-space:nowrap; overflow:hidden; }}
+.kk-card .art .flag {{ position:absolute; bottom:10px; left:10px; z-index:1; padding:.22rem .6rem; border-radius:999px;
+  font-size:.68rem; font-weight:800; letter-spacing:.02em; backdrop-filter: blur(6px); }}
+.kk-card .art .flag.warn {{ background:rgba(251,247,240,.88); color:#8A5A12; box-shadow:0 4px 12px -6px rgba(76,61,25,.5); }}
+.kk-card .art .flag.off {{ background:{WARNA['noir']}; color:{WARNA['bone']}; }}
+.kk-card .row {{ display:flex; justify-content:space-between; align-items:flex-end; flex-wrap:wrap; gap:0 .5rem; }}
 .kk-card .price {{ font-weight:800; font-size:1.1rem; color:{WARNA['kombu']}; }}
-.kk-card .stock {{ font-size:.78rem; color:{WARNA['muted']}; font-weight:600; }}
+.kk-card .stock {{ white-space:nowrap; font-size:.78rem; color:{WARNA['muted']}; font-weight:600; }}
 .kk-tag {{ display:inline-block; font-size:.7rem; font-weight:700; padding:.22rem .6rem; border-radius:999px; margin-right:.3rem;
   background: rgba(136,144,99,.18); color:{WARNA['kombu']}; }}
 .kk-tag.warn {{ background: rgba(76,61,25,.12); color:{WARNA['noir']}; }}
@@ -150,6 +156,28 @@ header[data-testid="stHeader"] {{ background: transparent; }}
 .kk-sesi .d {{ font-size:.82rem; color:{WARNA['muted']}; line-height:1.45; }}
 .kk-sesi code {{ background: rgba(136,144,99,.16); color:{WARNA['kombu']}; padding:.05rem .35rem; border-radius:6px; font-size:.75rem; }}
 
+.kk-tbl {{ display:flex; flex-direction:column; }}
+.kk-tbl-h, .kk-tbl-r {{ display:grid; grid-template-columns: minmax(0,2.2fr) minmax(0,1.15fr) minmax(0,1fr) minmax(0,.45fr) minmax(0,1.05fr); gap:.8rem; align-items:center; padding:.62rem .7rem; }}
+.kk-tbl-h {{ font-size:.7rem; font-weight:800; letter-spacing:.12em; text-transform:uppercase; color:{WARNA['moss']};
+  border-bottom:1px solid {WARNA['tan']}; padding-top:.2rem; }}
+.kk-tbl .r {{ text-align:right; }}
+.kk-tbl-r {{ border-radius:14px; border-bottom:1px dashed #E6DCC9; animation: kkUp .5s cubic-bezier(.2,.7,.2,1) both;
+  transition: background-color .25s ease, transform .25s ease; }}
+.kk-tbl-r:last-child {{ border-bottom:none; }}
+.kk-tbl-r:hover {{ background: rgba(136,144,99,.10); transform: translateX(3px); }}
+.kk-tbl-r .who {{ display:flex; align-items:center; gap:.7rem; min-width:0; }}
+.kk-tbl-r .who i {{ flex:none; width:36px; height:36px; border-radius:11px; display:flex; align-items:center; justify-content:center;
+  font-style:normal; font-weight:800; background:{WARNA['bone']}; color:{WARNA['kombu']}; }}
+.kk-tbl-r .who b {{ color:{WARNA['noir']}; margin-right:.35rem; }}
+.kk-tbl-r .who > span {{ min-width:0; }}
+.kk-tbl-r .who small {{ white-space:nowrap; overflow:hidden; text-overflow:ellipsis; display:block; font-size:.7rem; color:{WARNA['muted']}; letter-spacing:.02em; }}
+.kk-tbl-r .m {{ white-space:nowrap; font-size:.85rem; color:{WARNA['muted']}; }}
+.kk-tbl-r .tot {{ font-weight:800; color:{WARNA['kombu']}; white-space:nowrap; }}
+.kk-mtd {{ font-style:normal; font-size:.74rem; font-weight:700; padding:.2rem .6rem; border-radius:999px;
+  background:rgba(136,144,99,.16); color:{WARNA['kombu']}; white-space:nowrap; }}
+[class*="st-key-pager"] [data-testid="stMarkdownContainer"] {{ margin-bottom:0 !important; }}
+[class*="st-key-pager"] {{ margin-top:.6rem; }}
+.kk-pager {{ text-align:center; font-size:.85rem; font-weight:700; color:{WARNA['muted']}; line-height:38px; }}
 .kk-trx {{ display:flex; align-items:center; gap:.9rem; padding:.7rem .6rem; border-radius:14px;
   border-bottom:1px dashed rgba(207,187,153,.7); transition: background .2s ease, transform .2s ease; }}
 .kk-trx:last-child {{ border-bottom:none; }}
@@ -183,7 +211,7 @@ header[data-testid="stHeader"] {{ background: transparent; }}
 .kk-coin b {{ font-size:.95rem; color:{WARNA['noir']}; }} .kk-coin span {{ font-size:.75rem; color:{WARNA['muted']}; font-weight:600; }}
 
 .kk-bar {{ margin-bottom:.85rem; }}
-.kk-bar .top {{ display:flex; justify-content:space-between; font-size:.88rem; font-weight:600; color:{WARNA['ink']}; margin-bottom:.3rem; }}
+.kk-bar .top {{ display:flex; justify-content:space-between; gap:.75rem; font-size:.88rem; font-weight:600; color:{WARNA['ink']}; margin-bottom:.3rem; }}
 .kk-bar .track {{ height:10px; border-radius:999px; background:{WARNA['bone']}; overflow:hidden; }}
 .kk-bar .fill {{ height:100%; border-radius:999px; background: linear-gradient(90deg, {WARNA['kombu']}, {WARNA['moss']}); }}
 
@@ -216,14 +244,6 @@ header[data-testid="stHeader"] {{ background: transparent; }}
 [class*="st-key-toolbar"] [data-baseweb="input"], [class*="st-key-toolbar"] [data-baseweb="select"] > div {{
   background:{WARNA['paper']} !important; border-radius:999px !important; min-height:46px; }}
 [class*="st-key-toolbar"] [data-baseweb="input"]:focus-within {{ box-shadow: 0 0 0 3px rgba(136,144,99,.25); }}
-[class*="st-key-toolbar"] [data-testid="stButtonGroup"] > div {{ background:{WARNA['paper']}; border:1px solid {WARNA['tan']};
-  border-radius:999px; padding:4px; gap:2px; width:fit-content; }}
-[class*="st-key-toolbar"] [data-testid="stButtonGroup"] button {{ border:none !important; border-radius:999px !important;
-  background:transparent; color:{WARNA['muted']}; font-weight:700; min-height:36px; padding:0 .95rem; box-shadow:none; flex:0 0 auto; }}
-[class*="st-key-toolbar"] [data-testid="stButtonGroup"] button:hover {{ color:{WARNA['kombu']}; background:rgba(136,144,99,.12); }}
-[class*="st-key-toolbar"] [data-testid="stButtonGroup"] button[aria-checked="true"] {{ background:{WARNA['kombu']} !important;
-  color:{WARNA['bone']} !important; box-shadow: 0 6px 14px -8px rgba(53,64,36,.8); }}
-[class*="st-key-toolbar"] [data-testid="stButtonGroup"] button[aria-checked="true"] p {{ color:{WARNA['bone']}; }}
 .kk-result {{ display:flex; align-items:center; gap:.6rem; margin:1.1rem 0 1rem; font-size:.85rem; color:{WARNA['muted']}; }}
 .kk-result b {{ color:{WARNA['noir']}; }}
 .kk-chip {{ display:inline-flex; align-items:center; gap:.35rem; font-size:.75rem; font-weight:700; padding:.25rem .7rem;
@@ -290,6 +310,146 @@ header[data-testid="stHeader"] {{ background: transparent; }}
 [class*="st-key-member-tile"] [data-testid="stHorizontalBlock"] {{ align-items:center; }}
 [class*="st-key-member-tile"] [data-testid="stColumn"]:last-child [data-testid="stVerticalBlock"] {{ align-items:flex-end; }}
 [class*="st-key-member-tile"] [data-testid="stCheckbox"] label {{ margin:0; transform: scale(1.15); transform-origin:right center; }}
+
+/* ======================================================================
+   TOMBOL SELECT (segmented control) + pill aktif yang bergeser
+   ====================================================================== */
+[data-testid="stButtonGroup"] [role="radiogroup"] {{
+  --n:3; --gap:6px; position:relative; display:grid !important; width:100%;
+  grid-template-columns: repeat(var(--n), minmax(0, 1fr)); gap:var(--gap); padding:5px;
+  background:{WARNA['paper']}; border:1px solid {WARNA['tan']}; border-radius:16px; }}
+[data-testid="stButtonGroup"] [role="radiogroup"]:has(> button:nth-of-type(2):last-of-type) {{ --n:2; }}
+[data-testid="stButtonGroup"] [role="radiogroup"]:has(> button:nth-of-type(4)) {{ --n:4; }}
+[data-testid="stButtonGroup"] [role="radiogroup"]:has(> button:nth-of-type(5)) {{ --n:5; }}
+[data-testid="stButtonGroup"] [role="radiogroup"]::before {{
+  content:""; position:absolute; top:5px; bottom:5px; left:5px; z-index:0; border-radius:11px;
+  width: calc((100% - 10px - (var(--n) - 1) * var(--gap)) / var(--n));
+  background:{WARNA['kombu']}; box-shadow: 0 8px 18px -10px rgba(53,64,36,.9);
+  opacity:0; transition: transform .5s cubic-bezier(.65,0,.35,1), opacity .25s ease; }}
+[data-testid="stButtonGroup"] [role="radiogroup"]:has(> button[aria-checked="true"])::before {{ opacity:1; }}
+[data-testid="stButtonGroup"] [role="radiogroup"]:has(> button:nth-of-type(2)[aria-checked="true"])::before {{ transform: translateX(calc(100% + var(--gap))); }}
+[data-testid="stButtonGroup"] [role="radiogroup"]:has(> button:nth-of-type(3)[aria-checked="true"])::before {{ transform: translateX(calc(200% + 2 * var(--gap))); }}
+[data-testid="stButtonGroup"] [role="radiogroup"]:has(> button:nth-of-type(4)[aria-checked="true"])::before {{ transform: translateX(calc(300% + 3 * var(--gap))); }}
+[data-testid="stButtonGroup"] [role="radiogroup"]:has(> button:nth-of-type(5)[aria-checked="true"])::before {{ transform: translateX(calc(400% + 4 * var(--gap))); }}
+[data-testid="stButtonGroup"] [role="radiogroup"] > button {{
+  position:relative; z-index:1; width:100%; min-height:40px; min-width:0; padding:0 .7rem; margin:0; overflow:hidden;
+  background:transparent !important; border:1px solid transparent !important; border-radius:11px !important;
+  color:{WARNA['ink']}; font-weight:600; box-shadow:none;
+  transition: color .3s ease, background-color .3s ease, border-color .3s ease, transform .15s ease; }}
+[data-testid="stButtonGroup"] [role="radiogroup"] > button p {{ font-weight:600; white-space:nowrap; transition: color .3s ease;
+  overflow:hidden; text-overflow:ellipsis; max-width:100%; }}
+[data-testid="stButtonGroup"] [role="radiogroup"] > button > div {{ min-width:0; max-width:100%; }}
+@media (max-width: 1360px) {{
+  [data-testid="stButtonGroup"] [role="radiogroup"] > button {{ padding:0 .4rem; }}
+  [data-testid="stButtonGroup"] [role="radiogroup"] > button p {{ font-size:.86rem; }} }}
+[data-testid="stButtonGroup"] [role="radiogroup"] > button:not([aria-checked="true"]):hover {{ background:rgba(207,187,153,.32) !important; }}
+[data-testid="stButtonGroup"] [role="radiogroup"] > button:active {{ transform: scale(.97); }}
+[data-testid="stButtonGroup"] [role="radiogroup"] > button[aria-checked="true"] {{
+  background:transparent !important; border-color:transparent !important; color:{WARNA['bone']} !important; transform:none; }}
+[data-testid="stButtonGroup"] [role="radiogroup"] > button[aria-checked="true"] p {{ color:{WARNA['bone']} !important; }}
+
+/* ======================================================================
+   KARTU PRODUK YANG BISA DIKLIK (tombol transparan menutupi kartu)
+   ====================================================================== */
+[class*="st-key-pcard-"] {{ position:relative; gap:0 !important; }}
+[class*="st-key-pcard-"] [data-testid="stElementContainer"]:has(.stButton) {{
+  position:absolute !important; inset:0; z-index:3; width:100% !important; margin:0; }}
+[class*="st-key-pcard-"] .stButton, [class*="st-key-pcard-"] .stButton > button {{ width:100%; height:100%; }}
+[class*="st-key-pcard-"] .stButton > button {{ opacity:0; cursor:pointer; border-radius:22px !important; }}
+[class*="st-key-pcard-"]:hover .kk-card {{ transform: translateY(-4px); border-color:{WARNA['moss']};
+  box-shadow: 0 26px 44px -28px rgba(76,61,25,.65); }}
+[class*="st-key-pcard-"]:hover .kk-card .art svg {{ transform: translateY(-4px) scale(1.08) rotate(-4deg); }}
+[class*="st-key-pcard-"]:hover .kk-card .art:before {{ transform: scale(1.25); }}
+[class*="st-key-pcard-"]:active .kk-card {{ transform: translateY(-1px) scale(.985); }}
+[class*="st-key-pcard-"]:has(button:focus-visible) .kk-card {{ outline: 2px solid {WARNA['moss']}; outline-offset:3px; }}
+.kk-card .add {{ position:absolute; top:12px; right:12px; z-index:2; display:flex; align-items:center; gap:.3rem;
+  padding:.32rem .7rem; border-radius:999px; background:{WARNA['kombu']}; color:{WARNA['bone']}; font-size:.75rem; font-weight:700;
+  opacity:0; transform: translateY(-4px) scale(.9); transition: opacity .25s ease, transform .3s cubic-bezier(.2,.7,.2,1); }}
+[class*="st-key-pcard-"]:hover .kk-card .add {{ opacity:1; transform:none; }}
+.kk-card.habis {{ opacity:.55; filter: grayscale(.4); }}
+.kk-card.compact {{ padding:1rem 1rem .9rem; border-radius:20px; }}
+.kk-card.compact .art {{ height:84px; margin-bottom:.8rem; border-radius:14px; }}
+.kk-card.compact .art svg {{ width:42px; height:42px; }}
+.kk-card.compact .name {{ font-size:1.12rem; height:2.6rem; margin-bottom:.45rem; }}
+.kk-card.compact .price {{ font-size:1rem; }}
+.kk-card.compact .row {{ flex-direction:column; align-items:flex-start; gap:.1rem; }}
+
+/* ======================================================================
+   POPUP / DIALOG
+   ====================================================================== */
+@keyframes kkDialog {{ from {{ opacity:0; transform: translateY(18px) scale(.97); }} to {{ opacity:1; transform:none; }} }}
+[data-testid="stDialog"] [role="dialog"] {{ background:{WARNA['card']} !important; border:1px solid {WARNA['tan']};
+  border-radius:26px !important; box-shadow: 0 50px 100px -40px rgba(43,35,18,.7) !important;
+  animation: kkDialog .38s cubic-bezier(.2,.8,.2,1) both; }}
+[data-testid="stDialog"] [role="dialog"] h2, [data-testid="stDialog"] [role="dialog"] h2 * {{
+  font-family:'DM Serif Display',serif !important; font-weight:400 !important; color:{WARNA['noir']}; font-size:1.6rem; }}
+.kk-dlg-art {{ height:150px; border-radius:18px; display:flex; align-items:center; justify-content:center; margin-bottom:1rem;
+  position:relative; overflow:hidden; }}
+.kk-dlg-art svg {{ width:70px; height:70px; animation: kkFloat 3s ease-in-out infinite; }}
+@keyframes kkFloat {{ 0%,100% {{ transform: translateY(0); }} 50% {{ transform: translateY(-6px); }} }}
+.kk-dlg-art.mkn {{ background: linear-gradient(135deg, {WARNA['tan']}, {WARNA['bone']}); }}
+.kk-dlg-art.mnm {{ background: linear-gradient(135deg, {WARNA['moss']}, #B4B98F); }}
+.kk-dlg-meta {{ display:flex; justify-content:space-between; align-items:center; margin-bottom:.9rem; }}
+.kk-dlg-meta .price {{ font-family:'DM Serif Display',serif; font-size:1.5rem; color:{WARNA['kombu']}; }}
+
+/* ======================================================================
+   TABS
+   ====================================================================== */
+[data-testid="stTabs"] [role="tablist"] {{ display:inline-flex; gap:4px; padding:5px; width:fit-content !important; max-width:100%;
+  background:{WARNA['paper']}; border:1px solid {WARNA['tan']}; border-radius:16px; margin-bottom:1.1rem; }}
+[data-testid="stTab"] {{ position:relative; height:auto; padding:.55rem 1.15rem; border-radius:11px; cursor:pointer;
+  background:transparent; transition: background-color .25s ease; }}
+[data-testid="stTab"] [data-testid="stMarkdownContainer"] {{ position:relative; z-index:1; }}
+[data-testid="stTab"] p {{ font-weight:700; color:{WARNA['muted']}; transition: color .35s ease; }}
+[data-testid="stTab"]:not([aria-selected="true"]):hover {{ background: rgba(207,187,153,.32); }}
+[data-testid="stTab"][aria-selected="true"] p {{ color:{WARNA['bone']}; }}
+[data-testid="stTab"] .react-aria-SelectionIndicator {{ top:0; left:0; bottom:auto; width:100% !important; height:100% !important;
+  z-index:0; border-radius:11px; background:{WARNA['kombu']} !important; box-shadow: 0 8px 18px -10px rgba(53,64,36,.9);
+  transition: translate .5s cubic-bezier(.65,0,.35,1), width .5s cubic-bezier(.65,0,.35,1) !important; }}
+[data-testid="stTabs"] [role="tablist"] + *, [data-testid="stTabs"] [data-baseweb="tab-border"] {{ }}
+[data-testid="stTabPanel"] {{ animation: kkUp .45s cubic-bezier(.2,.7,.2,1) both; }}
+
+/* ======================================================================
+   KERANJANG: kontrol jumlah & uang cepat
+   ====================================================================== */
+[class*="st-key-qty-"] .stButton > button {{ min-height:30px; height:30px; min-width:0; width:100%; padding:0; border-radius:9px;
+  background:{WARNA['paper']}; border:1px solid {WARNA['tan']}; font-weight:800; color:{WARNA['kombu']}; }}
+[class*="st-key-qty-"] .stButton > button:hover {{ border-color:{WARNA['moss']}; background:#FFFDF8; }}
+[class*="st-key-qty-"] .stButton > button p {{ font-size:.95rem; line-height:1; }}
+[class*="st-key-qty-"] {{ margin-top:-.35rem; }}
+.kk-qty {{ text-align:center; font-weight:800; color:{WARNA['noir']}; font-size:1rem; line-height:30px; }}
+[class*="st-key-qty-"] [data-testid="stMarkdownContainer"] {{ margin-bottom:0 !important; }}
+[class*="st-key-qty-"] [data-testid="stElementContainer"]:has(.kk-qty) {{ display:flex; align-items:center; }}
+[class*="st-key-qty-"] [data-testid="stColumn"]:last-child .stButton > button:hover {{ border-color:#B4533A; color:#B4533A; }}
+[class*="st-key-cepat"] .stButton > button {{ min-height:34px; min-width:0; padding:0 .15rem; border-radius:10px; font-size:.82rem;
+  background:{WARNA['paper']}; border:1px solid {WARNA['tan']}; color:{WARNA['ink']}; font-weight:700; }}
+[class*="st-key-cepat"] [data-testid="stHorizontalBlock"] {{ gap:.4rem; }}
+[class*="st-key-cepat"] .stButton > button:hover {{ border-color:{WARNA['moss']}; background:#FFFDF8; }}
+
+/* ======================================================================
+   GRAFIK: panel & tooltip
+   ====================================================================== */
+.kk-chart-head {{ display:flex; justify-content:space-between; align-items:flex-start; gap:1rem; margin-bottom:.4rem; }}
+.kk-chart-head .big {{ font-family:'DM Serif Display',serif; font-size:1.7rem; color:{WARNA['noir']}; line-height:1.1; margin-top:.2rem; }}
+.kk-delta {{ display:inline-flex; align-items:center; gap:.25rem; font-size:.78rem; font-weight:800; padding:.25rem .6rem; border-radius:999px; }}
+.kk-delta.up {{ background: rgba(136,144,99,.2); color:{WARNA['kombu']}; }}
+.kk-delta.down {{ background: rgba(76,61,25,.12); color:{WARNA['noir']}; }}
+.kk-tag.demo {{ background: transparent; border:1px dashed {WARNA['tan']}; color:{WARNA['muted']}; }}
+[data-testid="stVegaLiteChart"] {{ animation: kkFade .7s .15s both; }}
+#vg-tooltip-element.vg-tooltip {{ font-family:'Manrope',sans-serif !important; background:{WARNA['ink']} !important; border:none !important;
+  border-radius:12px !important; padding:10px 12px !important; box-shadow: 0 18px 36px -16px rgba(43,35,18,.7) !important; }}
+#vg-tooltip-element.vg-tooltip td.key {{ color:{WARNA['tan']} !important; font-weight:600; padding-right:10px; }}
+#vg-tooltip-element.vg-tooltip td.value {{ color:{WARNA['bone']} !important; font-weight:700; }}
+
+/* ======================================================================
+   ANIMASI SAAT SCROLL (scroll-driven, browser yang mendukung)
+   ====================================================================== */
+@keyframes kkReveal {{ from {{ opacity:0; translate: 0 42px; scale: .98; }} to {{ opacity:1; translate: none; scale: none; }} }}
+@supports (animation-timeline: view()) {{
+  [data-testid="stMainBlockContainer"] [data-testid="stLayoutWrapper"],
+  [data-testid="stMainBlockContainer"] > [data-testid="stVerticalBlock"] > [data-testid="stElementContainer"]:not(:has(.kk-loader)) {{
+    animation: kkReveal linear both; animation-timeline: view(); animation-range: entry 0% entry 90%; }}
+}}
 
 /* ======================================================================
    DROPDOWN (selectbox popover)
@@ -392,24 +552,47 @@ def kartu_statistik(label: str, nilai: str, catatan: str = "", gelap: bool = Fal
     )
 
 
-def kartu_menu(menu) -> str:
+def kartu_menu(menu, ringkas: bool = False, bisa_klik: bool = False) -> str:
     """Menghasilkan HTML kartu menu. Isi kartu ditentukan oleh polimorfisme:
     ikon(), kategori(), label_atribut() berbeda untuk Makanan & Minuman."""
     kelas_art = "mkn" if menu.kategori() == "Makanan" else "mnm"
     if menu.stok == 0:
-        tag_stok = '<span class="kk-tag off">Habis</span>'
+        tag_stok = '<span class="flag off">Habis</span>'
     elif menu.stok_menipis():
-        tag_stok = '<span class="kk-tag warn">Stok menipis</span>'
+        tag_stok = '<span class="flag warn">Stok menipis</span>'
     else:
         tag_stok = ""
+    kelas = "kk-card" + (" compact" if ringkas else "") + (" habis" if menu.stok == 0 else "")
+    badge = '<div class="add">+ Tambah</div>' if bisa_klik and menu.stok > 0 else ""
     return (
-        f'<div class="kk-card"><div class="art {kelas_art}">{IKON_SVG[menu.ikon()]}</div>'
+        f'<div class="{kelas}">{badge}<div class="art {kelas_art}">{tag_stok}{IKON_SVG[menu.ikon()]}</div>'
         f'<div class="code">{_e(menu.kode)} · {_e(menu.kategori().upper())}</div>'
         f'<div class="name">{_e(menu.nama)}</div>'
-        f'<div style="margin-bottom:.8rem"><span class="kk-tag">{_e(menu.label_atribut())}</span>{tag_stok}</div>'
+        f'<div class="tags"><span class="kk-tag">{_e(menu.label_atribut())}</span></div>'
         f'<div class="row"><div class="price">{format_rupiah(menu.harga)}</div>'
         f'<div class="stock">Stok {menu.stok}</div></div></div>'
     )
+
+
+def seni_dialog(menu) -> str:
+    kelas_art = "mkn" if menu.kategori() == "Makanan" else "mnm"
+    return f'<div class="kk-dlg-art {kelas_art}">{IKON_SVG[menu.ikon()]}</div>'
+
+
+def kepala_grafik(eyebrow: str, angka: str = "", delta: float | None = None,
+                  ket_delta: str = "", demo: bool = False) -> str:
+    """Judul panel grafik: label kecil, angka besar, badge perubahan, tag data demo."""
+    kanan = ""
+    if delta is not None:
+        naik = delta >= 0
+        panah = "▲" if naik else "▼"
+        kanan += (f'<span class="kk-delta {"up" if naik else "down"}">{panah} {abs(delta):.0%}'
+                  f' <span style="font-weight:600">{_e(ket_delta)}</span></span>')
+    if demo:
+        kanan += ' <span class="kk-tag demo">Data demo</span>'
+    besar = f'<div class="big">{_e(angka)}</div>' if angka else ""
+    return (f'<div class="kk-chart-head"><div><div class="kk-eyebrow">{_e(eyebrow)}</div>{besar}</div>'
+            f'<div style="text-align:right">{kanan}</div></div>')
 
 
 def struk_html(teks: str) -> str:
@@ -441,6 +624,26 @@ def baris_transaksi(trx: dict) -> str:
             f'<div class="info"><div class="n">{_e(trx["pelanggan"])} {member}</div>'
             f'<div class="m">{_e(trx["waktu"][:16])} · {_e(trx["metode"])} · {_e(trx["jumlah_barang"])} item</div></div>'
             f'<div class="t">{format_rupiah(int(trx["total"]))}</div></div>')
+
+
+def tabel_transaksi(daftar: list) -> str:
+    """Tabel riwayat dalam HTML: ikut scroll halaman dan tiap baris punya animasi masuk."""
+    kepala = ('<div class="kk-tbl-h"><span>Pelanggan</span><span>Waktu</span><span>Metode</span>'
+              '<span class="r">Item</span><span class="r">Total</span></div>')
+    baris = ""
+    for i, t in enumerate(daftar):                          # [Sesi 10] looping baris tabel
+        inisial = (t["pelanggan"][:1] or "?").upper()
+        member = '<span class="kk-tag">Member</span>' if t["member"] == "Ya" else ""
+        baris += (
+            f'<div class="kk-tbl-r" style="animation-delay:{i * 35}ms">'
+            f'<span class="who"><i>{_e(inisial)}</i><span><b>{_e(t["pelanggan"])}</b>{member}'
+            f'<small>{_e(t["kode"])}</small></span></span>'
+            f'<span class="m">{_e(t["waktu"][8:10])}/{_e(t["waktu"][5:7])} · {_e(t["waktu"][11:16])}</span>'
+            f'<span><em class="kk-mtd">{_e(t["metode"])}</em></span>'
+            f'<span class="r">{_e(t["jumlah_barang"])}</span>'
+            f'<span class="r tot">{format_rupiah(int(t["total"]))}</span></div>'
+        )
+    return f'<div class="kk-tbl">{kepala}{baris}</div>'
 
 
 def baris_harga(label: str, nilai: str, kelas: str = "") -> str:

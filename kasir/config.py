@@ -10,7 +10,9 @@ Konfigurasi global aplikasi Kasir KopiKita.
 - Setiap konstanta diberi type hint agar tipe datanya terlihat jelas.
 """
 
+from datetime import datetime
 from pathlib import Path
+from zoneinfo import ZoneInfo
 
 # ---------------------------------------------------------------------------
 # Tipe data str (string / teks)
@@ -65,3 +67,15 @@ OPSI_UKURAN: dict = {"Regular": 0, "Large": 5_000}
 BASE_DIR: Path = Path(__file__).resolve().parent.parent
 FILE_MENU: Path = BASE_DIR / "data" / "menu.csv"
 FILE_TRANSAKSI: Path = BASE_DIR / "data" / "transaksi.csv"
+FILE_PENGATURAN: Path = BASE_DIR / "data" / "pengaturan.json"
+
+# ---------------------------------------------------------------------------
+# Zona waktu: server (mis. Streamlit Cloud) berjalan dalam UTC, sedangkan
+# kafe beroperasi dalam WIB. Semua waktu transaksi memakai fungsi ini.
+# ---------------------------------------------------------------------------
+ZONA_WAKTU: ZoneInfo = ZoneInfo("Asia/Jakarta")
+
+
+def waktu_sekarang() -> datetime:
+    """Waktu WIB saat ini (tanpa info zona agar mudah diformat & dibandingkan)."""
+    return datetime.now(ZONA_WAKTU).replace(tzinfo=None)
