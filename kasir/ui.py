@@ -177,6 +177,7 @@ header[data-testid="stHeader"] {{ background: transparent; }}
   background:rgba(136,144,99,.16); color:{WARNA['kombu']}; white-space:nowrap; }}
 [class*="st-key-pager"] [data-testid="stMarkdownContainer"] {{ margin-bottom:0 !important; }}
 [class*="st-key-pager"] {{ margin-top:.6rem; }}
+[data-testid="stElementContainer"]:has(.kk-js) {{ display:none; }}
 .kk-pager {{ text-align:center; font-size:.85rem; font-weight:700; color:{WARNA['muted']}; line-height:38px; }}
 .kk-trx {{ display:flex; align-items:center; gap:.9rem; padding:.7rem .6rem; border-radius:14px;
   border-bottom:1px dashed rgba(207,187,153,.7); transition: background .2s ease, transform .2s ease; }}
@@ -527,8 +528,41 @@ IKON_SVG: dict = {
 }
 
 
+# Format ribuan saat mengetik (sisi browser). Berlaku untuk semua input yang
+# labelnya berakhiran "(Rp)". Python tetap membaca nilainya lewat angka_dari_teks().
+JS_RUPIAH = """
+<div class="kk-js"></div>
+<script>
+(() => {
+  if (window.__kkRupiah) return;
+  window.__kkRupiah = true;
+  const setter = Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, "value").set;
+  document.addEventListener("input", (ev) => {
+    const el = ev.target;
+    if (!(el instanceof HTMLInputElement) || ev.kkFormat) return;
+    if (!(el.getAttribute("aria-label") || "").trim().endsWith("(Rp)")) return;
+    const lama = el.value;
+    const caret = el.selectionStart ?? lama.length;
+    const digitKiri = lama.slice(0, caret).replace(/\\D/g, "").length;
+    const angka = lama.replace(/\\D/g, "").replace(/^0+(?=\\d)/, "");
+    const baru = angka.replace(/\\B(?=(\\d{3})+(?!\\d))/g, ".");
+    if (baru === lama) return;
+    setter.call(el, baru);
+    let pos = 0, hitung = 0;
+    while (pos < baru.length && hitung < digitKiri) { if (/\\d/.test(baru[pos])) hitung++; pos++; }
+    el.setSelectionRange(pos, pos);
+    const e2 = new Event("input", { bubbles: true });
+    e2.kkFormat = true;
+    el.dispatchEvent(e2);
+  }, true);
+})();
+</script>
+"""
+
+
 def pasang_css() -> None:
     st.markdown(CSS, unsafe_allow_html=True)
+    st.html(JS_RUPIAH, unsafe_allow_javascript=True)
 
 
 def _e(teks) -> str:

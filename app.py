@@ -406,8 +406,10 @@ def rapikan_nominal(key: str) -> None:
     st.session_state[key] = format_rupiah(nilai, dengan_simbol=False) if nilai else ""
 
 
-def input_rupiah(label: str, key: str, wadah=st, **kwargs) -> int:
+def input_rupiah(label: str, key: str, wadah=st, awal: int | None = None, **kwargs) -> int:
     """Input nominal dengan pemisah ribuan titik; mengembalikan nilai int."""
+    if awal is not None and key not in st.session_state:
+        st.session_state[key] = format_rupiah(awal, dengan_simbol=False)
     teks = wadah.text_input(label, key=key, placeholder="0", icon=":material/payments:",
                             on_change=rapikan_nominal, args=(key,), **kwargs)
     return angka_dari_teks(teks)
@@ -691,18 +693,23 @@ def tab_stok() -> None:
 
 
 def tab_tambah_menu() -> None:
+    # Mengosongkan isian setelah menu berhasil disimpan
+    awal = {"tm_nama": "", "tm_harga": "20.000", "tm_stok": 20, "tm_min": 10, "tm_atribut": True}
+    reset = st.session_state.pop("reset_tambah", False)
+    for k, v in awal.items():
+        if reset or k not in st.session_state:
+            st.session_state[k] = v
     kiri, _ = st.columns([1.2, 1])
-    with kiri, st.form("form_tambah", clear_on_submit=True):
+    with kiri, st.container(key="panel-tambah"):
         st.markdown('<div class="kk-eyebrow">Menu baru</div>', unsafe_allow_html=True)
-        kategori = st.segmented_control("Kategori", KATEGORI_MENU, default="Makanan",
-                                        required=True, width="stretch")
-        nama = st.text_input("Nama menu")
+        kategori = tombol_pilihan("Kategori", KATEGORI_MENU, key="tm_kategori")
+        nama = st.text_input("Nama menu", key="tm_nama")
         h1, h2, h3 = st.columns(3)
-        harga = angka_dari_teks(h1.text_input("Harga (Rp)", value="20.000", icon=":material/payments:"))
-        stok = h2.number_input("Stok awal", min_value=0, step=1, value=20)
-        minimum = h3.number_input("Stok minimum", min_value=0, step=1, value=10)
-        atribut = st.toggle("Pedas (makanan) / disajikan dingin (minuman)", value=True)
-        kirim = st.form_submit_button("Simpan menu", type="primary", width="stretch")
+        harga = input_rupiah("Harga (Rp)", key="tm_harga", wadah=h1)
+        stok = h2.number_input("Stok awal", min_value=0, step=1, key="tm_stok")
+        minimum = h3.number_input("Stok minimum", min_value=0, step=1, key="tm_min")
+        atribut = st.toggle("Pedas (makanan) / disajikan dingin (minuman)", key="tm_atribut")
+        kirim = st.button("Simpan menu", type="primary", width="stretch")
 
     if kirim:
         nama = nama.strip()
@@ -724,6 +731,7 @@ def tab_tambah_menu() -> None:
                 st.error(str(err))
             else:
                 daftar_menu.append(baru)
+                st.session_state.reset_tambah = True
                 simpan_dan_muat_ulang(f"{baru.nama} tersimpan dengan kode {kode}")
 
 
@@ -733,15 +741,15 @@ def tab_edit_menu() -> None:
         kode = st.selectbox("Pilih menu", [m.kode for m in daftar_menu], key="ed_menu",
                             format_func=lambda k: f"{peta_menu[k].nama} ({k})")
         menu = peta_menu[kode]
-        with st.form(f"form_edit_{kode}"):
+        with st.container(key="panel-edit"):
             st.markdown(f'<div class="kk-eyebrow">Edit · {_e(menu.kategori())}</div>', unsafe_allow_html=True)
-            nama = st.text_input("Nama menu", value=menu.nama)
-            harga = angka_dari_teks(st.text_input("Harga (Rp)", icon=":material/payments:",
-                                                  value=format_rupiah(menu.harga, dengan_simbol=False)))
+            nama = st.text_input("Nama menu", value=menu.nama, key=f"ed_nama_{kode}_{menu.nama}")
+            # key memuat harga tersimpan: setelah disimpan, input dimulai ulang dari nilai baru
+            harga = input_rupiah("Harga (Rp)", key=f"ed_harga_{kode}_{menu.harga}", awal=menu.harga)
             label = "Pedas" if isinstance(menu, Makanan) else "Disajikan dingin"
             nilai = menu.pedas if isinstance(menu, Makanan) else menu.dingin
-            atribut = st.toggle(label, value=nilai)
-            simpan = st.form_submit_button("Simpan perubahan", type="primary", width="stretch")
+            atribut = st.toggle(label, value=nilai, key=f"ed_atribut_{kode}_{nilai}")
+            simpan = st.button("Simpan perubahan", type="primary", width="stretch")
         if simpan:
             try:
                 menu.harga = int(harga)                     # setter memvalidasi harga
@@ -807,12 +815,12 @@ def halaman_pengaturan() -> None:
 
     with t2:
         kiri, kanan = st.columns([1.2, 1], gap="large")
-        with kiri, st.form("form_harga"):
+        with kiri, st.container(key="panel-pajak"):
             st.markdown('<div class="kk-eyebrow">Pajak</div>', unsafe_allow_html=True)
             a, b = st.columns(2)
             pajak = a.number_input("PB1 (%)", 0.0, 50.0, pengaturan.pajak * 100, 0.5, format="%.1f")
-            batas = angka_dari_teks(b.text_input("Batas belanja besar (Rp)", icon=":material/payments:",
-                                                 value=format_rupiah(pengaturan.batas_belanja, dengan_simbol=False)))
+            batas = input_rupiah("Batas belanja besar (Rp)", key=f"st_batas_{pengaturan.batas_belanja}",
+                                 wadah=b, awal=pengaturan.batas_belanja)
             st.markdown('<div class="kk-eyebrow" style="margin-top:.6rem">Diskon</div>', unsafe_allow_html=True)
             c, d, e = st.columns(3)
             member = c.number_input("Member (%)", 0.0, 50.0, pengaturan.diskon_member * 100, 1.0, format="%.0f")
@@ -822,7 +830,7 @@ def halaman_pengaturan() -> None:
                                   pengaturan.diskon_umum * 100, 1.0, format="%.0f")
             st.caption("“≥ batas” berarti subtotal mencapai batas belanja besar. "
                        "“Umum” untuk pelanggan non-member.")
-            if st.form_submit_button("Simpan pajak & diskon", type="primary", width="stretch"):
+            if st.button("Simpan pajak & diskon", type="primary", width="stretch"):
                 baru = Pengaturan.from_dict({
                     **pengaturan.to_dict(), "pajak": pajak / 100, "batas_belanja": int(batas),
                     "diskon_member": member / 100, "diskon_member_plus": plus / 100,
