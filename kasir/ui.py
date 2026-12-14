@@ -150,6 +150,16 @@ header[data-testid="stHeader"] {{ background: transparent; }}
 .kk-sesi .d {{ font-size:.82rem; color:{WARNA['muted']}; line-height:1.45; }}
 .kk-sesi code {{ background: rgba(136,144,99,.16); color:{WARNA['kombu']}; padding:.05rem .35rem; border-radius:6px; font-size:.75rem; }}
 
+.kk-trx {{ display:flex; align-items:center; gap:.9rem; padding:.7rem .6rem; border-radius:14px;
+  border-bottom:1px dashed rgba(207,187,153,.7); transition: background .2s ease, transform .2s ease; }}
+.kk-trx:last-child {{ border-bottom:none; }}
+.kk-trx:hover {{ background: rgba(136,144,99,.10); transform: translateX(3px); }}
+.kk-trx .av {{ width:40px; height:40px; border-radius:12px; display:flex; align-items:center; justify-content:center;
+  background:{WARNA['bone']}; color:{WARNA['noir']}; font-family:'DM Serif Display',serif; font-size:1.15rem; flex:0 0 auto; }}
+.kk-trx .info {{ flex:1; min-width:0; }}
+.kk-trx .n {{ font-weight:700; color:{WARNA['noir']}; }}
+.kk-trx .m {{ font-size:.78rem; color:{WARNA['muted']}; }}
+.kk-trx .t {{ font-weight:800; color:{WARNA['kombu']}; white-space:nowrap; }}
 .kk-line {{ display:flex; justify-content:space-between; padding:.45rem 0; color:{WARNA['ink']}; font-size:.95rem; }}
 .kk-line.muted {{ color:{WARNA['muted']}; }}
 .kk-line.total {{ border-top:1px dashed {WARNA['tan']}; margin-top:.4rem; padding-top:.8rem; font-weight:800; font-size:1.15rem; }}
@@ -411,9 +421,26 @@ def struk_html(teks: str) -> str:
     return '<div class="kk-receipt">' + "".join(baris_html) + "</div>"
 
 
-def kartu_sesi(no: str, judul: str, isi: str) -> str:
-    return (f'<div class="kk-sesi"><div class="no">{_e(no)}</div>'
-            f'<div class="t">{_e(judul)}</div><div class="d">{isi}</div></div>')
+def grafik_terlaris(data: list) -> str:
+    """Bar chart sederhana dari list (nama, jumlah) yang sudah terurut."""
+    if not data:
+        return ""
+    maks = data[0][1] or 1
+    html_bar = ""
+    for nama, qty in data:
+        lebar = qty / maks * 100                         # operator aritmatika
+        html_bar += (f'<div class="kk-bar"><div class="top"><span>{_e(nama)}</span><span>{qty}</span></div>'
+                     f'<div class="track"><div class="fill" style="width:{lebar:.0f}%"></div></div></div>')
+    return html_bar
+
+
+def baris_transaksi(trx: dict) -> str:
+    inisial = (trx["pelanggan"][:1] or "?").upper()
+    member = '<span class="kk-tag">Member</span>' if trx["member"] == "Ya" else ""
+    return (f'<div class="kk-trx"><div class="av">{_e(inisial)}</div>'
+            f'<div class="info"><div class="n">{_e(trx["pelanggan"])} {member}</div>'
+            f'<div class="m">{_e(trx["waktu"][:16])} · {_e(trx["metode"])} · {_e(trx["jumlah_barang"])} item</div></div>'
+            f'<div class="t">{format_rupiah(int(trx["total"]))}</div></div>')
 
 
 def baris_harga(label: str, nilai: str, kelas: str = "") -> str:

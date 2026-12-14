@@ -29,7 +29,8 @@ from kasir.ui import (
     baris_harga,
     judul_halaman,
     kartu_menu,
-    kartu_sesi,
+    baris_transaksi,
+    grafik_terlaris,
     kartu_statistik,
     layar_loading,
     pasang_css,
@@ -128,7 +129,7 @@ def halaman_beranda() -> None:
 
     st.markdown(
         '<div class="kk-hero"><div class="kk-hero-ring"></div><div class="kk-hero-ring two"></div>'
-        '<div class="kk-eyebrow">Kasir KopiKita · Python & Streamlit</div>'
+        '<div class="kk-eyebrow">Selamat datang di KopiKita</div>'
         '<h1>Racikan kopi,<br><em>dihitung rapi.</em></h1>'
         '<div style="margin-top:1.6rem">'
         '<span class="kk-pill">● Buka hari ini</span>'
@@ -153,37 +154,23 @@ def halaman_beranda() -> None:
                         ", ".join(m.nama.split()[0] for m in menipis[:3]) or "Semua aman")
 
     st.write("")
-    st.markdown('<div class="kk-eyebrow" style="margin:1.4rem 0 .2rem">Peta materi</div>'
-                '<div class="kk-title" style="font-size:2rem">Materi PBO di balik aplikasi ini</div>',
-                unsafe_allow_html=True)
     st.write("")
-
-    # [Sesi 11] list of tuple -> data kartu materi
-    materi: list = [
-        ("SESI 3", "Komentar, Identifier, Tipe Data",
-         "Docstring & komentar di tiap modul, konstanta <code>int</code> <code>float</code> <code>str</code> <code>bool</code> di <code>config.py</code>."),
-        ("SESI 4", "Class & Object",
-         "<code>Menu</code>, <code>ItemPesanan</code>, <code>Pesanan</code> dengan constructor, method, dan property."),
-        ("SESI 5", "Inheritance",
-         "<code>Makanan</code> & <code>Minuman</code> mewarisi <code>Menu</code>, memakai <code>super()</code> dan override."),
-        ("SESI 6", "Operator",
-         "Aritmatika total/pajak, <code>//</code> & <code>%</code> untuk pecahan kembalian, logika & perbandingan."),
-        ("SESI 9", "Percabangan",
-         "<code>if-elif-else</code> aturan diskon member, validasi stok dan pembayaran."),
-        ("SESI 10", "Pengulangan",
-         "<code>for</code> menghitung subtotal & render kartu, <code>while</code> pada pembuat kode menu unik."),
-        ("SESI 11", "Array",
-         "<code>list</code> keranjang & menu, <code>tuple</code> pecahan uang, <code>dict</code> opsi harga."),
-        ("SESI 12", "Fungsi",
-         "<code>format_rupiah()</code>, <code>hitung_kembalian()</code>, parameter default & <code>lambda</code>."),
-        ("SESI 13", "Input / Output",
-         "Widget input Streamlit, baca/tulis <code>menu.csv</code> & <code>transaksi.csv</code>, unduh struk."),
-    ]
-    for awal in range(0, len(materi), 3):            # looping per baris 3 kartu
-        kolom = st.columns(3)
-        for k, (no, judul, isi) in zip(kolom, materi[awal:awal + 3]):
-            k.markdown(kartu_sesi(no, judul, isi), unsafe_allow_html=True)
-        st.write("")
+    kiri, kanan = st.columns([1, 1.5], gap="large")
+    with kiri:
+        with st.container(key="panel-terlaris-beranda"):
+            st.markdown('<div class="kk-eyebrow" style="margin-bottom:1rem">Menu terlaris</div>',
+                        unsafe_allow_html=True)
+            st.markdown(grafik_terlaris(statistik["terlaris"][:5]) or
+                        '<div class="kk-empty">Belum ada penjualan.</div>', unsafe_allow_html=True)
+    with kanan:
+        with st.container(key="panel-terbaru"):
+            st.markdown('<div class="kk-eyebrow" style="margin-bottom:.6rem">Transaksi terbaru</div>',
+                        unsafe_allow_html=True)
+            if not transaksi:
+                st.markdown('<div class="kk-empty">Belum ada transaksi.</div>', unsafe_allow_html=True)
+            # [Sesi 10] looping 5 transaksi terakhir (slicing + reversed)
+            for trx in reversed(transaksi[-5:]):
+                st.markdown(baris_transaksi(trx), unsafe_allow_html=True)
 
 
 # ===========================================================================
@@ -191,7 +178,7 @@ def halaman_beranda() -> None:
 # ===========================================================================
 def halaman_menu() -> None:
     judul_halaman("Katalog", "Daftar Menu",
-                  "Setiap kartu adalah object Makanan atau Minuman yang dibaca dari file menu.csv.")
+                  "Jelajahi seluruh menu, cari, lalu saring berdasarkan kategori.")
 
     with st.container(key="toolbar"):
         f1, f2, f3 = st.columns([2.1, 1.75, 1.15], vertical_alignment="bottom")
@@ -237,7 +224,7 @@ def halaman_menu() -> None:
 # ===========================================================================
 def tampilkan_struk(data: dict) -> None:
     judul_halaman("Transaksi berhasil", f"Terima kasih, {_e(data['pelanggan'])}.",
-                  f"Kode transaksi {data['kode']} sudah tersimpan ke transaksi.csv.")
+                  f"Pembayaran berhasil · {data['kode']}")
     kiri, kanan = st.columns([1.1, 1], gap="large")
     with kiri:
         st.markdown(struk_html(data["teks"]), unsafe_allow_html=True)
@@ -408,7 +395,7 @@ def halaman_kasir() -> None:
 # ===========================================================================
 def halaman_riwayat() -> None:
     judul_halaman("Laporan", "Riwayat Transaksi",
-                  "Dibaca langsung dari file transaksi.csv yang ditulis setiap kali pembayaran selesai.")
+                  "Ringkasan penjualan dan seluruh transaksi yang tercatat.")
     transaksi, s = muat_transaksi(_mtime(FILE_TRANSAKSI))
     if not transaksi:
         st.markdown('<div class="kk-empty"><div class="big">Belum ada transaksi</div>'
@@ -431,14 +418,7 @@ def halaman_riwayat() -> None:
         with st.container(key="panel-terlaris"):
             st.markdown('<div class="kk-eyebrow" style="margin-bottom:1rem">Menu terlaris</div>',
                         unsafe_allow_html=True)
-            teratas = s["terlaris"][:6]
-            maks = teratas[0][1] if teratas else 1
-            bar = ""
-            for nama, qty in teratas:
-                lebar = qty / maks * 100                     # operator aritmatika
-                bar += (f'<div class="kk-bar"><div class="top"><span>{_e(nama)}</span><span>{qty}</span></div>'
-                        f'<div class="track"><div class="fill" style="width:{lebar:.0f}%"></div></div></div>')
-            st.markdown(bar, unsafe_allow_html=True)
+            st.markdown(grafik_terlaris(s["terlaris"][:6]), unsafe_allow_html=True)
     with kanan:
         tabel = [
             {"Kode": t["kode"], "Waktu": t["waktu"], "Pelanggan": t["pelanggan"],
@@ -449,7 +429,7 @@ def halaman_riwayat() -> None:
         st.dataframe(tabel, hide_index=True, width="stretch", height=360,
                      column_config={"Total": st.column_config.NumberColumn(format="Rp %d")})
         with open(FILE_TRANSAKSI, "rb") as f:          # [Sesi 13] output unduhan
-            st.download_button("Unduh transaksi.csv", f, file_name="transaksi.csv")
+            st.download_button("Unduh laporan (CSV)", f, file_name="transaksi_kopikita.csv")
 
 
 # ===========================================================================
@@ -457,7 +437,7 @@ def halaman_riwayat() -> None:
 # ===========================================================================
 def halaman_kelola() -> None:
     judul_halaman("Inventori", "Kelola Menu",
-                  "Tambah menu baru atau restock. Perubahan langsung ditulis ke menu.csv.")
+                  "Tambah menu baru, atur harga, dan restock persediaan.")
     kiri, kanan = st.columns([1, 1.4], gap="large")
 
     with kiri:
