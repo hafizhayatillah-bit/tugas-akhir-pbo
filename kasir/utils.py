@@ -38,6 +38,13 @@ def format_rupiah(angka: float, dengan_simbol: bool = True) -> str:
     return f"{tanda}Rp{teks}" if dengan_simbol else f"{tanda}{teks}"
 
 
+def angka_dari_teks(teks: str) -> int:
+    """Mengubah teks nominal seperti 'Rp200.000' atau '200 000' menjadi int 200000.
+    Hanya karakter digit yang diambil; teks kosong menjadi 0."""
+    digit = "".join(ch for ch in str(teks) if ch.isdigit())   # looping karakter string
+    return int(digit) if digit else 0
+
+
 def hitung_kembalian(total: int, dibayar: int) -> tuple[int, dict]:
     """
     Menghitung kembalian sekaligus rincian pecahan uangnya.

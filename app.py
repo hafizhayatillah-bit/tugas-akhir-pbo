@@ -60,6 +60,7 @@ from kasir.utils import (
     simpan_transaksi,
     transaksi_per_jam,
     urutkan_menu,
+    angka_dari_teks,
 )
 
 st.set_page_config(page_title="KopiKita · Kasir", page_icon="☕",
@@ -396,7 +397,20 @@ def proses_pembayaran(pesanan: Pesanan, metode: str, dibayar: int) -> None:
 
 
 def isi_uang(nominal: int) -> None:
-    st.session_state.uang_bayar = nominal
+    st.session_state.uang_bayar = format_rupiah(nominal, dengan_simbol=False)
+
+
+def rapikan_nominal(key: str) -> None:
+    """Dipanggil saat input berubah: '200000' ditampilkan ulang menjadi '200.000'."""
+    nilai = angka_dari_teks(st.session_state[key])
+    st.session_state[key] = format_rupiah(nilai, dengan_simbol=False) if nilai else ""
+
+
+def input_rupiah(label: str, key: str, wadah=st, **kwargs) -> int:
+    """Input nominal dengan pemisah ribuan titik; mengembalikan nilai int."""
+    teks = wadah.text_input(label, key=key, placeholder="0", icon=":material/payments:",
+                            on_change=rapikan_nominal, args=(key,), **kwargs)
+    return angka_dari_teks(teks)
 
 
 @st.fragment
@@ -409,7 +423,7 @@ def halaman_kasir() -> None:
         tampilkan_struk(st.session_state.struk)
         return
     if st.session_state.pop("reset_bayar", False) or "uang_bayar" not in st.session_state:
-        st.session_state.uang_bayar = 0
+        st.session_state.uang_bayar = ""
 
     pesanan: Pesanan = st.session_state.pesanan
     atur = pesanan.atur
@@ -496,7 +510,7 @@ def halaman_kasir() -> None:
                                     format_func=lambda m: m.replace("Kartu ", ""))
             dibayar = 0
             if metode == "Tunai":
-                dibayar = st.number_input("Uang diterima (Rp)", min_value=0, step=5_000, key="uang_bayar")
+                dibayar = input_rupiah("Uang diterima (Rp)", key="uang_bayar")
                 with st.container(key="cepat"):
                     q = st.columns(4)
                     q[0].button("Pas", width="stretch", on_click=isi_uang, args=(pesanan.total(),))
@@ -684,7 +698,7 @@ def tab_tambah_menu() -> None:
                                         required=True, width="stretch")
         nama = st.text_input("Nama menu")
         h1, h2, h3 = st.columns(3)
-        harga = h1.number_input("Harga (Rp)", min_value=0, step=1_000, value=20_000)
+        harga = angka_dari_teks(h1.text_input("Harga (Rp)", value="20.000", icon=":material/payments:"))
         stok = h2.number_input("Stok awal", min_value=0, step=1, value=20)
         minimum = h3.number_input("Stok minimum", min_value=0, step=1, value=10)
         atribut = st.toggle("Pedas (makanan) / disajikan dingin (minuman)", value=True)
@@ -722,7 +736,8 @@ def tab_edit_menu() -> None:
         with st.form(f"form_edit_{kode}"):
             st.markdown(f'<div class="kk-eyebrow">Edit · {_e(menu.kategori())}</div>', unsafe_allow_html=True)
             nama = st.text_input("Nama menu", value=menu.nama)
-            harga = st.number_input("Harga (Rp)", min_value=0, step=500, value=menu.harga)
+            harga = angka_dari_teks(st.text_input("Harga (Rp)", icon=":material/payments:",
+                                                  value=format_rupiah(menu.harga, dengan_simbol=False)))
             label = "Pedas" if isinstance(menu, Makanan) else "Disajikan dingin"
             nilai = menu.pedas if isinstance(menu, Makanan) else menu.dingin
             atribut = st.toggle(label, value=nilai)
@@ -796,7 +811,8 @@ def halaman_pengaturan() -> None:
             st.markdown('<div class="kk-eyebrow">Pajak</div>', unsafe_allow_html=True)
             a, b = st.columns(2)
             pajak = a.number_input("PB1 (%)", 0.0, 50.0, pengaturan.pajak * 100, 0.5, format="%.1f")
-            batas = b.number_input("Batas belanja besar (Rp)", 0, 10_000_000, pengaturan.batas_belanja, 10_000)
+            batas = angka_dari_teks(b.text_input("Batas belanja besar (Rp)", icon=":material/payments:",
+                                                 value=format_rupiah(pengaturan.batas_belanja, dengan_simbol=False)))
             st.markdown('<div class="kk-eyebrow" style="margin-top:.6rem">Diskon</div>', unsafe_allow_html=True)
             c, d, e = st.columns(3)
             member = c.number_input("Member (%)", 0.0, 50.0, pengaturan.diskon_member * 100, 1.0, format="%.0f")
