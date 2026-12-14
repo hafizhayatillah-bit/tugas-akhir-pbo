@@ -130,10 +130,7 @@ def halaman_beranda() -> None:
         '<div class="kk-hero"><div class="kk-hero-ring"></div><div class="kk-hero-ring two"></div>'
         '<div class="kk-eyebrow">Kasir KopiKita · Python & Streamlit</div>'
         '<h1>Racikan kopi,<br><em>dihitung rapi.</em></h1>'
-        '<p>Aplikasi kasir kafe yang dibangun dengan paradigma berorientasi objek: '
-        'menu, pesanan, diskon, pajak, kembalian, hingga riwayat transaksi '
-        'semuanya dikelola oleh class Python.</p>'
-        '<div style="margin-top:1.4rem">'
+        '<div style="margin-top:1.6rem">'
         '<span class="kk-pill">● Buka hari ini</span>'
         f'<span class="kk-pill">PB1 {PAJAK_RESTORAN:.0%}</span>'
         '<span class="kk-pill">Member hemat hingga 15%</span></div></div>',
@@ -174,7 +171,7 @@ def halaman_beranda() -> None:
         ("SESI 9", "Percabangan",
          "<code>if-elif-else</code> aturan diskon member, validasi stok dan pembayaran."),
         ("SESI 10", "Pengulangan",
-         "<code>for</code> menghitung subtotal & render kartu, <code>while</code> pada kembalian."),
+         "<code>for</code> menghitung subtotal & render kartu, <code>while</code> pada pembuat kode menu unik."),
         ("SESI 11", "Array",
          "<code>list</code> keranjang & menu, <code>tuple</code> pecahan uang, <code>dict</code> opsi harga."),
         ("SESI 12", "Fungsi",

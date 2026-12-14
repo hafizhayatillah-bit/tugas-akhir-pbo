@@ -184,7 +184,7 @@ header[data-testid="stHeader"] {{ background: transparent; }}
 /* --- kartu identitas mahasiswa di sidebar --- */
 /* sidebar dibuat flex-column agar kartu identitas menempel di dasar */
 [data-testid="stSidebarContent"] {{ display:flex; flex-direction:column; }}
-[data-testid="stSidebarUserContent"] {{ flex:1; display:flex; flex-direction:column; padding-bottom:1.4rem !important; }}
+[data-testid="stSidebarUserContent"] {{ flex:1; display:flex; flex-direction:column; padding-bottom:3.4rem !important; }}
 [data-testid="stSidebarUserContent"] > div {{ flex:1; display:flex; flex-direction:column; }}
 [data-testid="stSidebarUserContent"] [data-testid="stVerticalBlock"] {{ flex:1; }}
 [data-testid="stSidebar"] [data-testid="stElementContainer"]:has(.kk-id) {{ margin-top:auto; }}
@@ -280,6 +280,34 @@ header[data-testid="stHeader"] {{ background: transparent; }}
 [class*="st-key-member-tile"] [data-testid="stHorizontalBlock"] {{ align-items:center; }}
 [class*="st-key-member-tile"] [data-testid="stColumn"]:last-child [data-testid="stVerticalBlock"] {{ align-items:flex-end; }}
 [class*="st-key-member-tile"] [data-testid="stCheckbox"] label {{ margin:0; transform: scale(1.15); transform-origin:right center; }}
+
+/* ======================================================================
+   DROPDOWN (selectbox popover)
+   ====================================================================== */
+@keyframes kkDrop {{ from {{ opacity:0; transform: translateY(-6px) scale(.98); }} to {{ opacity:1; transform:none; }} }}
+[data-testid="stSelectboxVirtualDropdown"] {{
+  background:{WARNA['card']} !important; border:1px solid {WARNA['tan']}; border-radius:16px !important;
+  box-shadow: 0 28px 56px -24px rgba(76,61,25,.55), 0 2px 6px rgba(76,61,25,.08) !important;
+  padding:6px !important; }}
+[data-testid="stSelectboxVirtualDropdown"] [role="listbox"] {{ animation: kkDrop .22s cubic-bezier(.2,.7,.2,1) both; }}
+[data-testid="stSelectboxVirtualDropdown"] [role="option"] {{
+  border-radius:10px; margin:2px 0; padding-left:14px !important; padding-right:36px !important; position:relative;
+  color:{WARNA['ink']}; font-weight:500; cursor:pointer;
+  transition: background .18s ease, color .18s ease, padding .2s cubic-bezier(.2,.7,.2,1); }}
+[data-testid="stSelectboxVirtualDropdown"] [role="option"][data-focused="true"],
+[data-testid="stSelectboxVirtualDropdown"] [role="option"]:hover {{
+  background: rgba(136,144,99,.16) !important; color:{WARNA['kombu']}; padding-left:18px !important; }}
+[data-testid="stSelectboxVirtualDropdown"] [role="option"][data-selected="true"] {{
+  background:{WARNA['kombu']} !important; color:{WARNA['bone']} !important; font-weight:700; }}
+[data-testid="stSelectboxVirtualDropdown"] [role="option"][data-selected="true"]:after {{
+  content:""; position:absolute; right:14px; top:50%; width:6px; height:11px; margin-top:-7px;
+  border: solid {WARNA['tan']}; border-width:0 2px 2px 0; transform: rotate(45deg); }}
+[data-testid="stSelectboxVirtualDropdown"] [role="option"] [data-item-hl] {{ color: inherit; background: transparent !important; padding-left:0 !important; padding-right:0 !important; box-shadow:none !important; }}
+[data-testid="stSelectboxVirtualDropdown"] ::-webkit-scrollbar {{ width:8px; }}
+[data-testid="stSelectboxVirtualDropdown"] ::-webkit-scrollbar-thumb {{ background:{WARNA['tan']}; border-radius:8px; }}
+/* panah dropdown berputar saat dibuka */
+[data-baseweb="select"] svg, [data-testid="stSelectbox"] svg {{ transition: transform .25s cubic-bezier(.2,.7,.2,1); color:{WARNA['moss']}; }}
+[data-testid="stSelectbox"] [aria-expanded="true"] svg {{ transform: rotate(180deg); }}
 
 /* ======================================================================
    LOADING SCREEN (pixel coffee)
