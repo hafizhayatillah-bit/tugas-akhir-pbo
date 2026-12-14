@@ -426,8 +426,11 @@ def halaman_kasir() -> None:
         return
     if st.session_state.pop("reset_bayar", False) or "uang_bayar" not in st.session_state:
         st.session_state.uang_bayar = ""
+        st.session_state.ks_member = False
 
     pesanan: Pesanan = st.session_state.pesanan
+    # Status member dibaca lebih dulu agar diskon di keranjang langsung ikut berubah
+    pesanan.member = st.session_state.get("ks_member", False)
     atur = pesanan.atur
     judul_halaman("Point of sale", "Kasir",
                   "Klik menu untuk menambahkan ke keranjang, lalu selesaikan pembayaran.")
@@ -483,8 +486,9 @@ def halaman_kasir() -> None:
 
             persen = pesanan.persen_diskon()
             rincian = baris_harga("Subtotal", format_rupiah(pesanan.subtotal()), "muted")
-            rincian += baris_harga(f"Diskon {persen:.0%} · {pesanan.keterangan_diskon()}",
-                                   "−" + format_rupiah(pesanan.nilai_diskon()), "muted")
+            rincian += baris_harga(f"Diskon {persen:.0%}", "−" + format_rupiah(pesanan.nilai_diskon()), "muted")
+            if persen > 0:
+                rincian += f'<div class="kk-note">{_e(pesanan.keterangan_diskon())}</div>'
             rincian += baris_harga(f"PB1 {atur.pajak:.0%}", format_rupiah(pesanan.nilai_pajak()), "muted")
             rincian += baris_harga("Total", format_rupiah(pesanan.total()), "total")
             st.markdown(rincian, unsafe_allow_html=True)
@@ -506,8 +510,7 @@ def halaman_kasir() -> None:
                             f'<span>Diskon {atur.diskon_member:.0%}, naik jadi {atur.diskon_member_plus:.0%} '
                             f'untuk belanja ≥ {format_rupiah(atur.batas_belanja)}</span></div>',
                             unsafe_allow_html=True)
-                pesanan.member = t2.toggle("Member", value=pesanan.member,
-                                           label_visibility="collapsed")
+                t2.toggle("Member", key="ks_member", label_visibility="collapsed")
             metode = tombol_pilihan("Metode pembayaran", METODE_PEMBAYARAN, key="ks_metode",
                                     format_func=lambda m: m.replace("Kartu ", ""))
             dibayar = 0

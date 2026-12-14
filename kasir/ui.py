@@ -178,6 +178,7 @@ header[data-testid="stHeader"] {{ background: transparent; }}
 [class*="st-key-pager"] [data-testid="stMarkdownContainer"] {{ margin-bottom:0 !important; }}
 [class*="st-key-pager"] {{ margin-top:.6rem; }}
 [data-testid="stElementContainer"]:has(.kk-js) {{ display:none; }}
+.kk-note {{ font-size:.74rem; font-weight:600; color:{WARNA['moss']}; margin:-.55rem 0 .35rem; }}
 .kk-pager {{ text-align:center; font-size:.85rem; font-weight:700; color:{WARNA['muted']}; line-height:38px; }}
 .kk-trx {{ display:flex; align-items:center; gap:.9rem; padding:.7rem .6rem; border-radius:14px;
   border-bottom:1px dashed rgba(207,187,153,.7); transition: background .2s ease, transform .2s ease; }}
