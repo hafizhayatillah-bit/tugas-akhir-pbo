@@ -4,7 +4,7 @@ const fs = require("fs");
 const path = require("path");
 const {
   Document, Packer, Paragraph, TextRun, ImageRun, Table, TableRow, TableCell,
-  AlignmentType, HeadingLevel, WidthType, ShadingType, BorderStyle, Footer,
+  AlignmentType, HeadingLevel, WidthType, ExternalHyperlink, ShadingType, BorderStyle, Footer,
   PageNumber, NumberFormat, LevelFormat, PageBreak, PositionalTab,
   PositionalTabAlignment, PositionalTabRelativeTo, PositionalTabLeader, TabStopType, LineRuleType, TabStopPosition,
 } = require("docx");
@@ -61,6 +61,11 @@ const bab = (teks) => new Paragraph({ heading: HeadingLevel.HEADING_1, pageBreak
 const sub = (teks) => new Paragraph({ heading: HeadingLevel.HEADING_2, children: [new TextRun(teks)] });
 const sub3 = (teks) => new Paragraph({ heading: HeadingLevel.HEADING_3, children: [new TextRun(teks)] });
 const kosong = () => new Paragraph({ children: [] });
+const REPO = "https://github.com/hafizhayatillah-bit/tugas-akhir-pbo";
+const tautan = (url, o = {}) => new ExternalHyperlink({ link: url,
+  children: [new TextRun({ text: url, style: "Hyperlink", color: "1F4E9A", underline: {}, ...o })] });
+const pTautan = (label, url) => new Paragraph({ spacing: { after: 120 },
+  children: [new TextRun({ text: label, bold: true }), tautan(url)] });
 
 // ---------------------------------------------------------------------------
 // Gambar, tabel, kode
@@ -264,6 +269,7 @@ isi.push(bullet("Seluruh waktu transaksi memakai zona waktu WIB (Asia/Jakarta), 
 isi.push(bullet("Nominal uang selalu ditampilkan dengan pemisah ribuan titik, termasuk ketika pengguna sedang mengetik."));
 isi.push(H2("3.4 Struktur Proyek"));
 isi.push(p("Kode program dipisahkan ke dalam beberapa modul agar setiap file memiliki tanggung jawab yang jelas. Struktur foldernya ditunjukkan pada Tabel 3.2."));
+isi.push(new Paragraph({ alignment: AlignmentType.JUSTIFIED, indent: { firstLine: 567 }, spacing: { after: 120 }, children: [...runs("Seluruh kode sumber, data contoh, dan laporan ini tersimpan di repositori GitHub "), tautan(REPO), new TextRun(".")] }));
 isi.push(...tabel("Tabel 3.2", "Struktur file proyek", ["File", "Isi dan tanggung jawab"], [
   ["`app.py`", "Titik masuk aplikasi: navigasi, keenam halaman, popup pesanan, dan proses pembayaran"],
   ["`kasir/config.py`", "Konstanta dan tipe data: nama toko, pajak, diskon, pecahan uang, lokasi file, zona waktu"],
@@ -464,8 +470,8 @@ isi.push(...numbered([
   "Mengisi repositori, branch `main`, dan file utama `app.py`, kemudian memilih Python 3.13 pada Advanced settings.",
   "Menekan Deploy dan menunggu proses instalasi selesai hingga aplikasi dapat diakses melalui alamat streamlit.app.",
 ]));
-isi.push(pNo("Alamat aplikasi: [isi dengan alamat aplikasi di streamlit.app]"));
-isi.push(pNo("Repositori kode: https://github.com/hafizhayatillah-bit/tugas-akhir-pbo"));
+isi.push(pNo("**Alamat aplikasi:** [isi dengan alamat aplikasi di streamlit.app]"));
+isi.push(pTautan("Repositori GitHub: ", REPO));
 
 // ----------------------------- BAB V ---------------------------------------
 isi.push(H1("BAB V PENUTUP"));
@@ -512,7 +518,8 @@ const sampul = [
   tengah("Mohammad Hafizh Ayatillah", { bold: true, after: 0 }),
   tengah("NIM 24040700063", { after: 600 }),
   tengah("Dosen Pengampu:", { after: 60 }),
-  tengah("Mirza Surisno, M.Kom", { bold: true, after: 2600 }),
+  tengah("Mirza Surisno, M.Kom", { bold: true, after: 600 }),
+  new Paragraph({ alignment: AlignmentType.CENTER, spacing: { after: 1700 }, children: [new TextRun({ text: "Repositori: ", size: 22 }), tautan(REPO, { size: 22 })] }),
   tengah("PROGRAM STUDI TEKNIK INFORMATIKA", { bold: true, size: 26 }),
   tengah("FAKULTAS TEKNIK", { bold: true, size: 26 }),
   tengah("UNIVERSITAS MUHAMMADIYAH JAKARTA", { bold: true, size: 26 }),
