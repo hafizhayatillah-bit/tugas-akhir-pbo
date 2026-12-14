@@ -3,6 +3,8 @@
 Aplikasi kasir kafe berbasis **Python + Streamlit** yang dibangun dengan paradigma
 Pemrograman Berorientasi Objek.
 
+**Coba aplikasinya:** https://kopikita-pbo.streamlit.app/
+
 | | |
 |---|---|
 | Mata kuliah | Pemrograman Berorientasi Objek |
