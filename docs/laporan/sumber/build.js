@@ -519,7 +519,7 @@ const sampul = [
   tengah("Mohammad Hafizh Ayatillah", { bold: true, after: 0 }),
   tengah("NIM 24040700063", { after: 600 }),
   tengah("Dosen Pengampu:", { after: 60 }),
-  tengah("Mirza Surisno, M.Kom", { bold: true, after: 600 }),
+  tengah("Mirza Sutrisno, M.Kom", { bold: true, after: 600 }),
   new Paragraph({ alignment: AlignmentType.CENTER, spacing: { after: 0 }, children: [new TextRun({ text: "Aplikasi: ", size: 22 }), tautan(APP, { size: 22 })] }),
   new Paragraph({ alignment: AlignmentType.CENTER, spacing: { after: 1500 }, children: [new TextRun({ text: "Repositori: ", size: 22 }), tautan(REPO, { size: 22 })] }),
   tengah("PROGRAM STUDI TEKNIK INFORMATIKA", { bold: true, size: 26 }),
@@ -532,7 +532,7 @@ const kataPengantar = [
   judulDepan("KATA PENGANTAR"),
   p("Puji syukur penulis panjatkan ke hadirat Allah SWT atas rahmat dan karunia-Nya sehingga penulis dapat menyelesaikan laporan proyek akhir yang berjudul “Aplikasi Kasir Kafe KopiKita Berbasis Python dan Streamlit”. Laporan ini disusun untuk memenuhi tugas akhir mata kuliah Pemrograman Berorientasi Objek pada Program Studi Teknik Informatika, Fakultas Teknik, Universitas Muhammadiyah Jakarta."),
   p("Melalui proyek ini penulis menerapkan materi perkuliahan, mulai dari komentar, identifier, dan tipe data; class dan object; pewarisan; operator; percabangan; pengulangan; array; fungsi; hingga input/output, ke dalam sebuah aplikasi kasir yang dapat dijalankan dan diakses melalui peramban web."),
-  p("Penulis mengucapkan terima kasih kepada Bapak Mirza Surisno, M.Kom selaku dosen pengampu mata kuliah Pemrograman Berorientasi Objek atas bimbingan dan ilmu yang telah diberikan selama perkuliahan. Penulis menyadari bahwa laporan ini masih memiliki kekurangan, sehingga kritik dan saran yang membangun sangat penulis harapkan. Semoga laporan ini bermanfaat bagi pembaca."),
+  p("Penulis mengucapkan terima kasih kepada Bapak Mirza Sutrisno, M.Kom selaku dosen pengampu mata kuliah Pemrograman Berorientasi Objek atas bimbingan dan ilmu yang telah diberikan selama perkuliahan. Penulis menyadari bahwa laporan ini masih memiliki kekurangan, sehingga kritik dan saran yang membangun sangat penulis harapkan. Semoga laporan ini bermanfaat bagi pembaca."),
   new Paragraph({ alignment: AlignmentType.RIGHT, spacing: { before: 480, after: 960 }, children: [new TextRun("Jakarta, Desember 2026")] }),
   new Paragraph({ alignment: AlignmentType.RIGHT, children: [new TextRun("Mohammad Hafizh Ayatillah")] }),
 ];

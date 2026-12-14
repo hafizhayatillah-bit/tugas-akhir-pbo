@@ -156,7 +156,7 @@ with st.sidebar:
         '<div class="nm">Mohammad Hafizh Ayatillah</div>'
         '<div class="rw"><span>NIM</span><b>24040700063</b></div>'
         '<div class="rw"><span>Prodi</span><b>Teknik Informatika</b></div>'
-        '<div class="rw"><span>Dosen</span><b>Mirza Surisno, M.Kom</b></div>'
+        '<div class="rw"><span>Dosen</span><b>Mirza Sutrisno, M.Kom</b></div>'
         '<div class="rw"><span>Kampus</span><b>FT · UMJ</b></div></div>',
         unsafe_allow_html=True,
     )

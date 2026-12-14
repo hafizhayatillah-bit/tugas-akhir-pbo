@@ -8,7 +8,7 @@ Pemrograman Berorientasi Objek.
 | | |
 |---|---|
 | Mata kuliah | Pemrograman Berorientasi Objek |
-| Dosen | Mirza Surisno, M.Kom |
+| Dosen | Mirza Sutrisno, M.Kom |
 | Mahasiswa | Mohammad Hafizh Ayatillah (24040700063) |
 | Program studi | Teknik Informatika, Fakultas Teknik, Universitas Muhammadiyah Jakarta |
 
