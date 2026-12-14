@@ -31,6 +31,7 @@ from kasir.ui import (
     baris_transaksi,
     grafik_terlaris,
     judul_halaman,
+    kalender_mini,
     kartu_menu,
     kartu_statistik,
     kepala_grafik,
@@ -150,16 +151,7 @@ with st.sidebar:
         unsafe_allow_html=True,
     )
     pilihan = st.radio("Navigasi", HALAMAN, label_visibility="collapsed", key="halaman")
-    st.markdown(
-        '<div class="kk-id"><div class="eb">Tugas Akhir</div>'
-        '<div class="mk">Pemrograman Berorientasi Objek</div>'
-        '<div class="nm">Mohammad Hafizh Ayatillah</div>'
-        '<div class="rw"><span>NIM</span><b>24040700063</b></div>'
-        '<div class="rw"><span>Prodi</span><b>Teknik Informatika</b></div>'
-        '<div class="rw"><span>Dosen</span><b>Mirza Sutrisno, M.Kom</b></div>'
-        '<div class="rw"><span>Kampus</span><b>FT · UMJ</b></div></div>',
-        unsafe_allow_html=True,
-    )
+    st.markdown(kalender_mini(waktu_sekarang()), unsafe_allow_html=True)
 
 
 # ===========================================================================

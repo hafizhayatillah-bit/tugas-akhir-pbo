@@ -9,11 +9,13 @@ Palet warna:
     Tan        #CFBB99   Bone        #E5D7C4
 """
 
+import calendar
 import html
+from datetime import datetime
 
 import streamlit as st
 
-from kasir.utils import format_rupiah
+from kasir.utils import NAMA_BULAN, format_rupiah
 
 # Palet disimpan dalam dict -> satu sumber kebenaran untuk semua warna
 WARNA: dict = {
@@ -227,16 +229,22 @@ header[data-testid="stHeader"] {{ background: transparent; }}
 [data-testid="stSidebarUserContent"] {{ flex:1; display:flex; flex-direction:column; padding-bottom:3.4rem !important; }}
 [data-testid="stSidebarUserContent"] > div {{ flex:1; display:flex; flex-direction:column; }}
 [data-testid="stSidebarUserContent"] [data-testid="stVerticalBlock"] {{ flex:1; }}
-[data-testid="stSidebar"] [data-testid="stElementContainer"]:has(.kk-id) {{ margin-top:auto; }}
-.kk-id {{ margin-top:1.5rem; padding:1.1rem 1.1rem 1rem; border-radius:16px;
+[data-testid="stSidebar"] [data-testid="stElementContainer"]:has(.kk-cal) {{ margin-top:auto; }}
+.kk-cal {{ margin-top:1.5rem; padding:1rem 1rem .9rem; border-radius:16px;
   background: rgba(229,215,196,.06); border:1px solid rgba(229,215,196,.14); }}
-.kk-id .eb {{ font-size:.66rem; font-weight:800; letter-spacing:.18em; text-transform:uppercase; color:{WARNA['moss']}; }}
-.kk-id .mk {{ font-size:.8rem; color:rgba(229,215,196,.7); margin-top:.15rem; }}
-.kk-id .nm {{ font-family:'DM Serif Display',serif; font-size:1.18rem; line-height:1.2; color:{WARNA['bone']};
-  margin:.75rem 0 .7rem; padding-top:.75rem; border-top:1px solid rgba(229,215,196,.12); }}
-.kk-id .rw {{ display:flex; justify-content:space-between; gap:.8rem; font-size:.76rem; padding:.28rem 0; }}
-.kk-id .rw span {{ color:rgba(229,215,196,.55); font-weight:600; }}
-.kk-id .rw b {{ color:{WARNA['tan']}; font-weight:700; text-align:right; }}
+.kk-cal .hd {{ display:flex; align-items:baseline; justify-content:space-between; gap:.6rem; margin-bottom:.75rem; }}
+.kk-cal .bln {{ font-family:'DM Serif Display',serif; font-size:1.12rem; color:{WARNA['bone']}; line-height:1.1; }}
+.kk-cal .hr {{ font-size:.68rem; font-weight:800; letter-spacing:.14em; text-transform:uppercase; color:{WARNA['moss']}; white-space:nowrap; }}
+.kk-cal .gr {{ display:grid; grid-template-columns:repeat(7, 1fr); gap:3px; text-align:center; }}
+.kk-cal .nm {{ font-size:.62rem; font-weight:800; letter-spacing:.06em; color:rgba(229,215,196,.45); padding-bottom:.3rem; }}
+.kk-cal .tg {{ font-size:.76rem; font-weight:600; color:rgba(229,215,196,.78); line-height:1; padding:.42rem 0; border-radius:8px;
+  transition: background .2s ease, color .2s ease; }}
+.kk-cal .tg:hover {{ background:rgba(229,215,196,.1); }}
+.kk-cal .tg.min {{ color:rgba(207,187,153,.55); }}
+.kk-cal .tg.kosong {{ visibility:hidden; }}
+.kk-cal .tg.ini {{ background:{WARNA['tan']}; color:{WARNA['kombu']}; font-weight:800;
+  box-shadow:0 0 0 3px rgba(207,187,153,.22); animation: kkHari 2.4s ease-in-out infinite; }}
+@keyframes kkHari {{ 0%,100% {{ box-shadow:0 0 0 3px rgba(207,187,153,.22); }} 50% {{ box-shadow:0 0 0 6px rgba(207,187,153,.08); }} }}
 
 /* --- toolbar filter (Daftar Menu) --- */
 [class*="st-key-toolbar"] {{ background:{WARNA['card']}; border:1px solid {WARNA['tan']}; border-radius:20px;
@@ -717,3 +725,26 @@ def layar_loading() -> None:
         '<div class="sub">KopiKita · Point of Sale</div></div>',
         unsafe_allow_html=True,
     )
+
+
+NAMA_HARI_PENDEK: tuple = ("Sen", "Sel", "Rab", "Kam", "Jum", "Sab", "Min")
+NAMA_HARI: tuple = ("Senin", "Selasa", "Rabu", "Kamis", "Jumat", "Sabtu", "Minggu")
+
+
+def kalender_mini(hari_ini: datetime) -> str:
+    """Kalender bulan berjalan untuk sidebar; tanggal hari ini ditandai."""
+    # [Sesi 11] monthdayscalendar() mengembalikan list 2 dimensi: minggu x 7 hari
+    minggu_minggu = calendar.Calendar(firstweekday=0).monthdayscalendar(hari_ini.year, hari_ini.month)
+    sel = [f'<div class="nm">{n}</div>' for n in NAMA_HARI_PENDEK]
+    # [Sesi 10] nested loop: tiap minggu, lalu tiap hari dalam minggu itu
+    for minggu in minggu_minggu:
+        for i, tgl in enumerate(minggu):
+            if tgl == 0:                                  # [Sesi 9] sel kosong di luar bulan ini
+                sel.append('<div class="tg kosong">0</div>')
+            else:
+                kelas = "tg ini" if tgl == hari_ini.day else ("tg min" if i == 6 else "tg")
+                sel.append(f'<div class="{kelas}">{tgl}</div>')
+    judul = f"{NAMA_BULAN[hari_ini.month - 1]} {hari_ini.year}"
+    hari = f"{NAMA_HARI[hari_ini.weekday()]}, {hari_ini.day}"
+    return (f'<div class="kk-cal"><div class="hd"><div class="bln">{judul}</div>'
+            f'<div class="hr">{hari}</div></div><div class="gr">{"".join(sel)}</div></div>')
